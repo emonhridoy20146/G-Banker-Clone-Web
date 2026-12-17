@@ -1,0 +1,8355 @@
+[
+ {
+  "slug": "borrower-ledger",
+  "name": "Borrower Ledger",
+  "groups": [
+   {
+    "group": "ledger",
+    "label": "Ledger",
+    "sortOrder": 1
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "memberId",
+    "label": "Member",
+    "type": "autocomplete",
+    "source": "members",
+    "dependsOn": "centerId",
+    "required": true
+   },
+   {
+    "key": "productId",
+    "label": "Product",
+    "type": "select",
+    "source": "products"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "repayment-schedule-report",
+  "name": "Repayment Schedule Report",
+  "groups": [
+   {
+    "group": "ledger",
+    "label": "Ledger",
+    "sortOrder": 2
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "memberId",
+    "label": "Member",
+    "type": "autocomplete",
+    "source": "members",
+    "dependsOn": "centerId",
+    "required": true
+   },
+   {
+    "key": "productId",
+    "label": "Product",
+    "type": "select",
+    "source": "products"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "writeoff-list",
+  "name": "WriteOff List",
+  "groups": [
+   {
+    "group": "ledger",
+    "label": "Ledger",
+    "sortOrder": 3
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "group-ledger-loan",
+  "name": "Group Ledger (Loan)",
+  "groups": [
+   {
+    "group": "ledger",
+    "label": "Ledger",
+    "sortOrder": 4
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "productId",
+    "label": "Product",
+    "type": "select",
+    "source": "products"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "group-ledger-savings",
+  "name": "Group Ledger (Savings)",
+  "groups": [
+   {
+    "group": "ledger",
+    "label": "Ledger",
+    "sortOrder": 5
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "productId",
+    "label": "Product",
+    "type": "select",
+    "source": "products"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "borrower-loan-approval-list",
+  "name": "Borrower Loan Approval List",
+  "groups": [
+   {
+    "group": "ledger",
+    "label": "Ledger",
+    "sortOrder": 6
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "borrower-loan-ledger-date-range",
+  "name": "Borrower Loan Ledger (Date Range)",
+  "groups": [
+   {
+    "group": "ledger",
+    "label": "Ledger",
+    "sortOrder": 7
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "memberId",
+    "label": "Member",
+    "type": "autocomplete",
+    "source": "members",
+    "dependsOn": "centerId",
+    "required": true
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "members-savings-ledger-date-range",
+  "name": "Member's Savings Ledger(Date Range)",
+  "groups": [
+   {
+    "group": "ledger",
+    "label": "Ledger",
+    "sortOrder": 8
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "memberId",
+    "label": "Member",
+    "type": "autocomplete",
+    "source": "members",
+    "dependsOn": "centerId",
+    "required": true
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "expire-list-report",
+  "name": "Expire List Report",
+  "groups": [
+   {
+    "group": "ledger",
+    "label": "Ledger",
+    "sortOrder": 9
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "members-profile-by-option",
+  "name": "Members Profile (By Option)",
+  "groups": [
+   {
+    "group": "ledger",
+    "label": "Ledger",
+    "sortOrder": 10
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "account-close-information",
+  "name": "Account Close Information",
+  "groups": [
+   {
+    "group": "ledger",
+    "label": "Ledger",
+    "sortOrder": 11
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "rebate-list",
+  "name": "Rebate List",
+  "groups": [
+   {
+    "group": "ledger",
+    "label": "Ledger",
+    "sortOrder": 12
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "advance-adjustment-list-previous",
+  "name": "Advance Adjustment List (Previous)",
+  "groups": [
+   {
+    "group": "ledger",
+    "label": "Ledger",
+    "sortOrder": 13
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "monthly-savings-dps-info-accnowise",
+  "name": "Monthly Savings (DPS) Info AccNoWise",
+  "groups": [
+   {
+    "group": "ledger",
+    "label": "Ledger",
+    "sortOrder": 14
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "saving-withdrawal-memberwise",
+  "name": "Saving Withdrawal Memberwise",
+  "groups": [
+   {
+    "group": "ledger",
+    "label": "Ledger",
+    "sortOrder": 15
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "memberId",
+    "label": "Member",
+    "type": "autocomplete",
+    "source": "members",
+    "dependsOn": "centerId",
+    "required": true
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "savings-withdrawal-member-samity-wise",
+  "name": "Savings Withdrawal (Member/Samity Wise)",
+  "groups": [
+   {
+    "group": "ledger",
+    "label": "Ledger",
+    "sortOrder": 16
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "loan-disburse",
+  "name": "Loan Disburse",
+  "groups": [
+   {
+    "group": "ledger",
+    "label": "Ledger",
+    "sortOrder": 17
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "category-transfer-report",
+  "name": "Category Transfer Report",
+  "groups": [
+   {
+    "group": "ledger",
+    "label": "Ledger",
+    "sortOrder": 18
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "loan-balance",
+  "name": "Loan Balance",
+  "groups": [
+   {
+    "group": "general",
+    "label": "General",
+    "sortOrder": 1
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "ratio-analysis-report",
+  "name": "Ratio Analysis Report",
+  "groups": [
+   {
+    "group": "general",
+    "label": "General",
+    "sortOrder": 2
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "branch-wise-at-a-glance",
+  "name": "Branch Wise At_a_Glance",
+  "groups": [
+   {
+    "group": "general",
+    "label": "General",
+    "sortOrder": 3
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "member-list-for-waiting-loan",
+  "name": "Member List for Waiting Loan",
+  "groups": [
+   {
+    "group": "general",
+    "label": "General",
+    "sortOrder": 4
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "prewriteoff-list-report",
+  "name": "PreWriteoff List(Report)",
+  "groups": [
+   {
+    "group": "general",
+    "label": "General",
+    "sortOrder": 5
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "prewriteoffofficewise-list-report",
+  "name": "PreWriteoffOfficeWise List(Report)",
+  "groups": [
+   {
+    "group": "general",
+    "label": "General",
+    "sortOrder": 6
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "recoverable-register-day-wise",
+  "name": "Recoverable Register (Day-wise)",
+  "groups": [
+   {
+    "group": "general",
+    "label": "General",
+    "sortOrder": 7
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "miscellaneous-memberwise",
+  "name": "Miscellaneous(MemberWise)",
+  "groups": [
+   {
+    "group": "general",
+    "label": "General",
+    "sortOrder": 8
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "member-transferreport",
+  "name": "Member TransferReport",
+  "groups": [
+   {
+    "group": "general",
+    "label": "General",
+    "sortOrder": 9
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "saving-balance",
+  "name": "Saving Balance",
+  "groups": [
+   {
+    "group": "general",
+    "label": "General",
+    "sortOrder": 10
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "credit-score",
+  "name": "Credit Score",
+  "groups": [
+   {
+    "group": "general",
+    "label": "General",
+    "sortOrder": 11
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "memberId",
+    "label": "Member",
+    "type": "autocomplete",
+    "source": "members",
+    "dependsOn": "centerId",
+    "required": true
+   },
+   {
+    "key": "productId",
+    "label": "Product",
+    "type": "select",
+    "source": "products"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "loan-and-savings-balance",
+  "name": "Loan & Savings Balance",
+  "groups": [
+   {
+    "group": "general",
+    "label": "General",
+    "sortOrder": 12
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "fowisechangesreport",
+  "name": "FOWiseChangesReport",
+  "groups": [
+   {
+    "group": "general",
+    "label": "General",
+    "sortOrder": 13
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "employeeId",
+    "label": "Employee",
+    "type": "select",
+    "source": "employees",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "changesreport",
+  "name": "ChangesReport",
+  "groups": [
+   {
+    "group": "general",
+    "label": "General",
+    "sortOrder": 14
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "programmisreport",
+  "name": "ProgramMISReport",
+  "groups": [
+   {
+    "group": "general",
+    "label": "General",
+    "sortOrder": 15
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "officewiseprogrammisreport",
+  "name": "OfficeWiseProgramMISReport",
+  "groups": [
+   {
+    "group": "general",
+    "label": "General",
+    "sortOrder": 16
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "get-history",
+  "name": "Get History",
+  "groups": [
+   {
+    "group": "general",
+    "label": "General",
+    "sortOrder": 17
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "memberId",
+    "label": "Member",
+    "type": "autocomplete",
+    "source": "members",
+    "dependsOn": "centerId",
+    "required": true
+   },
+   {
+    "key": "productId",
+    "label": "Product",
+    "type": "select",
+    "source": "products"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "correction-entry-list",
+  "name": "Correction Entry List",
+  "groups": [
+   {
+    "group": "general",
+    "label": "General",
+    "sortOrder": 18
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "recoverable-report",
+  "name": "Recoverable Report",
+  "groups": [
+   {
+    "group": "general",
+    "label": "General",
+    "sortOrder": 19
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "pending-disburse-list",
+  "name": "Pending Disburse List",
+  "groups": [
+   {
+    "group": "general",
+    "label": "General",
+    "sortOrder": 20
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "office-dash-board",
+  "name": "Office Dash Board",
+  "groups": [
+   {
+    "group": "general",
+    "label": "General",
+    "sortOrder": 21
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "recovery-report",
+  "name": "Recovery Report",
+  "groups": [
+   {
+    "group": "general",
+    "label": "General",
+    "sortOrder": 22
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "working-log",
+  "name": "Working Log",
+  "groups": [
+   {
+    "group": "general",
+    "label": "General",
+    "sortOrder": 23
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "employee-list-report",
+  "name": "Employee list Report",
+  "groups": [
+   {
+    "group": "general",
+    "label": "General",
+    "sortOrder": 24
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "samity-list-report",
+  "name": "Samity List Report",
+  "groups": [
+   {
+    "group": "general",
+    "label": "General",
+    "sortOrder": 25
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "working-log-officewise",
+  "name": "Working Log Officewise",
+  "groups": [
+   {
+    "group": "general",
+    "label": "General",
+    "sortOrder": 26
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "daily-transaction-summary",
+  "name": "Daily Transaction Summary",
+  "groups": [
+   {
+    "group": "daily",
+    "label": "Daily",
+    "sortOrder": 1
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "daily-recoverable-and-recovery",
+  "name": "Daily Recoverable And Recovery",
+  "groups": [
+   {
+    "group": "daily",
+    "label": "Daily",
+    "sortOrder": 2
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "dailyrecoverablereceipt",
+  "name": "DailyRecoverableReceipt",
+  "groups": [
+   {
+    "group": "daily",
+    "label": "Daily",
+    "sortOrder": 3
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "repayment-schedule",
+  "name": "Repayment Schedule",
+  "groups": [
+   {
+    "group": "daily",
+    "label": "Daily",
+    "sortOrder": 4
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "memberId",
+    "label": "Member",
+    "type": "autocomplete",
+    "source": "members",
+    "dependsOn": "centerId",
+    "required": true
+   },
+   {
+    "key": "productId",
+    "label": "Product",
+    "type": "select",
+    "source": "products"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "loan-and-savings-collection-samity-wise-staff",
+  "name": "Loan & Savings Collection(Samity Wise-Staff)",
+  "groups": [
+   {
+    "group": "daily",
+    "label": "Daily",
+    "sortOrder": 5
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "employeeId",
+    "label": "Employee",
+    "type": "select",
+    "source": "employees",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "daily-saving-collection",
+  "name": "Daily Saving Collection",
+  "groups": [
+   {
+    "group": "daily",
+    "label": "Daily",
+    "sortOrder": 6
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "paid-off-list",
+  "name": "Paid Off List",
+  "groups": [
+   {
+    "group": "daily",
+    "label": "Daily",
+    "sortOrder": 7
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "member-loan-and-savings-balance",
+  "name": "Member Loan & Savings Balance",
+  "groups": [
+   {
+    "group": "daily",
+    "label": "Daily",
+    "sortOrder": 8
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "recoverable-and-recovery-register",
+  "name": "Recoverable And Recovery Register",
+  "groups": [
+   {
+    "group": "daily",
+    "label": "Daily",
+    "sortOrder": 9
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "member-all-loan-information-report",
+  "name": "Member All Loan Information Report",
+  "groups": [
+   {
+    "group": "daily",
+    "label": "Daily",
+    "sortOrder": 10
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "memberId",
+    "label": "Member",
+    "type": "autocomplete",
+    "source": "members",
+    "dependsOn": "centerId",
+    "required": true
+   },
+   {
+    "key": "productId",
+    "label": "Product",
+    "type": "select",
+    "source": "products"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "daily-loan-collection",
+  "name": "Daily Loan Collection",
+  "groups": [
+   {
+    "group": "daily",
+    "label": "Daily",
+    "sortOrder": 11
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "advance-adjustment-list-daily",
+  "name": "Advance Adjustment List (Daily)",
+  "groups": [
+   {
+    "group": "daily",
+    "label": "Daily",
+    "sortOrder": 12
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "member-list-on-loan-collection",
+  "name": "Member List on Loan Collection",
+  "groups": [
+   {
+    "group": "daily",
+    "label": "Daily",
+    "sortOrder": 13
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "zero-balance-list",
+  "name": "Zero Balance List",
+  "groups": [
+   {
+    "group": "daily",
+    "label": "Daily",
+    "sortOrder": 14
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "post-writeoff-history",
+  "name": "Post WriteOff History",
+  "groups": [
+   {
+    "group": "daily",
+    "label": "Daily",
+    "sortOrder": 15
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "balance-comparative",
+  "name": "Balance Comparative",
+  "groups": [
+   {
+    "group": "daily",
+    "label": "Daily",
+    "sortOrder": 16
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "special-loan-collection-info",
+  "name": "Special Loan Collection Info",
+  "groups": [
+   {
+    "group": "daily",
+    "label": "Daily",
+    "sortOrder": 17
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "special-saving-collection-info",
+  "name": "Special Saving Collection Info",
+  "groups": [
+   {
+    "group": "daily",
+    "label": "Daily",
+    "sortOrder": 18
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "inactive-member-list",
+  "name": "InActive Member List",
+  "groups": [
+   {
+    "group": "daily",
+    "label": "Daily",
+    "sortOrder": 19
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "weekly-collections-sheet",
+  "name": "Weekly Collections Sheet",
+  "groups": [
+   {
+    "group": "weekly",
+    "label": "Weekly",
+    "sortOrder": 1
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "staff-wise-loan-and-savings-collection-weekly",
+  "name": "Staff wise Loan & Savings Collection(Weekly)",
+  "groups": [
+   {
+    "group": "weekly",
+    "label": "Weekly",
+    "sortOrder": 2
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "employeeId",
+    "label": "Employee",
+    "type": "select",
+    "source": "employees",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "samity-wise-loan-and-savings-collection-weekly",
+  "name": "Samity wise Loan & Savings Collection (Weekly)",
+  "groups": [
+   {
+    "group": "weekly",
+    "label": "Weekly",
+    "sortOrder": 3
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "samity-wise-loan-sc",
+  "name": "Samity Wise Loan SC",
+  "groups": [
+   {
+    "group": "weekly",
+    "label": "Weekly",
+    "sortOrder": 4
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "monthly-statistical-report",
+  "name": "Monthly Statistical Report",
+  "groups": [
+   {
+    "group": "monthly",
+    "label": "Monthly",
+    "sortOrder": 1
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "year",
+    "label": "Year",
+    "type": "year",
+    "required": true
+   },
+   {
+    "key": "month",
+    "label": "Month",
+    "type": "month",
+    "required": true
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "monthly-project-statement",
+  "name": "Monthly Project Statement",
+  "groups": [
+   {
+    "group": "monthly",
+    "label": "Monthly",
+    "sortOrder": 2
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "year",
+    "label": "Year",
+    "type": "year",
+    "required": true
+   },
+   {
+    "key": "month",
+    "label": "Month",
+    "type": "month",
+    "required": true
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "members-savings-interest-payable",
+  "name": "Member's Savings Interest Payable",
+  "groups": [
+   {
+    "group": "monthly",
+    "label": "Monthly",
+    "sortOrder": 3
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "balance-compare-with-passbook-pomis",
+  "name": "Balance Compare with Passbook(POMIS)",
+  "groups": [
+   {
+    "group": "monthly",
+    "label": "Monthly",
+    "sortOrder": 4
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "year",
+    "label": "Year",
+    "type": "year",
+    "required": true
+   },
+   {
+    "key": "month",
+    "label": "Month",
+    "type": "month",
+    "required": true
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "overdue-borrower-list-new",
+  "name": "Overdue Borrower List(New)",
+  "groups": [
+   {
+    "group": "monthly",
+    "label": "Monthly",
+    "sortOrder": 5
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "month-wise-savings-interest-payable",
+  "name": "Month Wise Savings Interest Payable",
+  "groups": [
+   {
+    "group": "monthly",
+    "label": "Monthly",
+    "sortOrder": 6
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "year",
+    "label": "Year",
+    "type": "year",
+    "required": true
+   },
+   {
+    "key": "month",
+    "label": "Month",
+    "type": "month",
+    "required": true
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "balance-compare-flat",
+  "name": "Balance Compare Flat",
+  "groups": [
+   {
+    "group": "monthly",
+    "label": "Monthly",
+    "sortOrder": 7
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "year",
+    "label": "Year",
+    "type": "year",
+    "required": true
+   },
+   {
+    "key": "month",
+    "label": "Month",
+    "type": "month",
+    "required": true
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "overdue-borrower-list-new-mpw",
+  "name": "Overdue Borrower List(New)MPW",
+  "groups": [
+   {
+    "group": "monthly",
+    "label": "Monthly",
+    "sortOrder": 8
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "loan-closing-summary",
+  "name": "Loan Closing Summary",
+  "groups": [
+   {
+    "group": "monthly",
+    "label": "Monthly",
+    "sortOrder": 9
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "year",
+    "label": "Year",
+    "type": "year",
+    "required": true
+   },
+   {
+    "key": "month",
+    "label": "Month",
+    "type": "month",
+    "required": true
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "monthly-saving-collection-sheet",
+  "name": "Monthly Saving Collection Sheet",
+  "groups": [
+   {
+    "group": "monthly",
+    "label": "Monthly",
+    "sortOrder": 10
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "yearly-saving-closing",
+  "name": "Yearly Saving Closing",
+  "groups": [
+   {
+    "group": "monthly",
+    "label": "Monthly",
+    "sortOrder": 11
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "monthly-savings-dps-info",
+  "name": "Monthly Savings (DPS) Info",
+  "groups": [
+   {
+    "group": "monthly",
+    "label": "Monthly",
+    "sortOrder": 12
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "loan-and-savings-coll-statement-samity-wise",
+  "name": "Loan & Savings Coll. Statement (Samity Wise)",
+  "groups": [
+   {
+    "group": "monthly",
+    "label": "Monthly",
+    "sortOrder": 13
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "loan-and-savings-coll-statement-borrower-wise",
+  "name": "Loan & Savings Coll. Statement (Borrower Wise)",
+  "groups": [
+   {
+    "group": "monthly",
+    "label": "Monthly",
+    "sortOrder": 14
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "organizerwise-recovery-statement",
+  "name": "OrganizerWise Recovery Statement",
+  "groups": [
+   {
+    "group": "monthly",
+    "label": "Monthly",
+    "sortOrder": 15
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "employeeId",
+    "label": "Employee",
+    "type": "select",
+    "source": "employees",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "business-wise-loan-classification",
+  "name": "Business Wise Loan Classification",
+  "groups": [
+   {
+    "group": "monthly",
+    "label": "Monthly",
+    "sortOrder": 16
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "monthly-collection-sheet-fortnightly",
+  "name": "Monthly Collection Sheet Fortnightly",
+  "groups": [
+   {
+    "group": "monthly",
+    "label": "Monthly",
+    "sortOrder": 17
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "loan-and-savings-collection-sheet",
+  "name": "Loan & Savings Collection Sheet",
+  "groups": [
+   {
+    "group": "monthly",
+    "label": "Monthly",
+    "sortOrder": 18
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "dual-loan-information",
+  "name": "Dual Loan Information",
+  "groups": [
+   {
+    "group": "monthly",
+    "label": "Monthly",
+    "sortOrder": 19
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "overdue-borrower-list-all",
+  "name": "Overdue Borrower List(All)",
+  "groups": [
+   {
+    "group": "monthly",
+    "label": "Monthly",
+    "sortOrder": 20
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "overdue-borrower-list-all-mpw",
+  "name": "Overdue Borrower List(All)MPW",
+  "groups": [
+   {
+    "group": "monthly",
+    "label": "Monthly",
+    "sortOrder": 21
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "monthly-installment-schedule-report",
+  "name": "Monthly Installment Schedule Report",
+  "groups": [
+   {
+    "group": "monthly",
+    "label": "Monthly",
+    "sortOrder": 22
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "loan-and-savings-collection-sheet-new",
+  "name": "Loan & Savings Collection Sheet_New",
+  "groups": [
+   {
+    "group": "monthly",
+    "label": "Monthly",
+    "sortOrder": 23
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "loan-and-savings-collection-sheet-withcollection",
+  "name": "Loan & Savings Collection Sheet_WithCollection",
+  "groups": [
+   {
+    "group": "monthly",
+    "label": "Monthly",
+    "sortOrder": 24
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "loan-and-savings-collection-sheet-memberwise",
+  "name": "Loan & Savings Collection Sheet(Memberwise)",
+  "groups": [
+   {
+    "group": "monthly",
+    "label": "Monthly",
+    "sortOrder": 25
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "daily-collection-sheet",
+  "name": "Daily Collection Sheet",
+  "groups": [
+   {
+    "group": "monthly",
+    "label": "Monthly",
+    "sortOrder": 26
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "pomis-1-savings-statement",
+  "name": "POMIS-1(Savings Statement)",
+  "groups": [
+   {
+    "group": "mis-con",
+    "label": "MIS(Con)",
+    "sortOrder": 1
+   },
+   {
+    "group": "pksf",
+    "label": "PKSF",
+    "sortOrder": 1
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "pomis-2-loan-statements",
+  "name": "POMIS-2(Loan Statements)",
+  "groups": [
+   {
+    "group": "mis-con",
+    "label": "MIS(Con)",
+    "sortOrder": 2
+   },
+   {
+    "group": "pksf",
+    "label": "PKSF",
+    "sortOrder": 3
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "pomis-2-loan-statements-br",
+  "name": "POMIS-2(Loan Statements)BR",
+  "groups": [
+   {
+    "group": "mis-con",
+    "label": "MIS(Con)",
+    "sortOrder": 3
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "pomis-2-loan-statements-only-main-product",
+  "name": "POMIS-2(Loan Statements Only main Product)",
+  "groups": [
+   {
+    "group": "mis-con",
+    "label": "MIS(Con)",
+    "sortOrder": 4
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "pomis-2-pksknonpksf",
+  "name": "POMIS-2(PKSKNonPKSF)",
+  "groups": [
+   {
+    "group": "mis-con",
+    "label": "MIS(Con)",
+    "sortOrder": 5
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "pomis-1-pksknonpksf",
+  "name": "POMIS-1(PKSKNonPKSF)",
+  "groups": [
+   {
+    "group": "mis-con",
+    "label": "MIS(Con)",
+    "sortOrder": 6
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "pomis-3-pksknonpksf",
+  "name": "POMIS-3(PKSKNonPKSF)",
+  "groups": [
+   {
+    "group": "mis-con",
+    "label": "MIS(Con)",
+    "sortOrder": 7
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "provision-consolidate",
+  "name": "Provision Consolidate",
+  "groups": [
+   {
+    "group": "mis-con",
+    "label": "MIS(Con)",
+    "sortOrder": 8
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "pomis-3-overdueageing",
+  "name": "POMIS-3(OverDueAgeing)",
+  "groups": [
+   {
+    "group": "mis-con",
+    "label": "MIS(Con)",
+    "sortOrder": 9
+   },
+   {
+    "group": "pksf",
+    "label": "PKSF",
+    "sortOrder": 5
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "pomis-3-overdueageing-overduetype",
+  "name": "POMIS-3(OverDueAgeing_OverDueType)",
+  "groups": [
+   {
+    "group": "mis-con",
+    "label": "MIS(Con)",
+    "sortOrder": 10
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "staff-profile-consolidate",
+  "name": "Staff Profile(Consolidate)",
+  "groups": [
+   {
+    "group": "mis-con",
+    "label": "MIS(Con)",
+    "sortOrder": 11
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "pomis-4-income-expenditure",
+  "name": "POMIS-4(Income Expenditure)",
+  "groups": [
+   {
+    "group": "mis-con",
+    "label": "MIS(Con)",
+    "sortOrder": 12
+   },
+   {
+    "group": "pksf",
+    "label": "PKSF",
+    "sortOrder": 7
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true,
+  "aliasOf": "acc-income-expenditure"
+ },
+ {
+  "slug": "pomis-5-balance-sheet",
+  "name": "POMIS-5(Balance Sheet)",
+  "groups": [
+   {
+    "group": "mis-con",
+    "label": "MIS(Con)",
+    "sortOrder": 13
+   },
+   {
+    "group": "pksf",
+    "label": "PKSF",
+    "sortOrder": 8
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true,
+  "aliasOf": "acc-balance-sheet"
+ },
+ {
+  "slug": "pomis-6-receive-payment",
+  "name": "POMIS-6(Receive Payment)",
+  "groups": [
+   {
+    "group": "mis-con",
+    "label": "MIS(Con)",
+    "sortOrder": 14
+   },
+   {
+    "group": "pksf",
+    "label": "PKSF",
+    "sortOrder": 9
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true,
+  "aliasOf": "acc-receive-payment"
+ },
+ {
+  "slug": "pomis-5a-note-and-writeoff",
+  "name": "POMIS-5A(Note & WriteOff)",
+  "groups": [
+   {
+    "group": "mis-con",
+    "label": "MIS(Con)",
+    "sortOrder": 15
+   },
+   {
+    "group": "pksf",
+    "label": "PKSF",
+    "sortOrder": 10
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "quarterly-supplimentary-report-01",
+  "name": "Quarterly Supplimentary Report-01",
+  "groups": [
+   {
+    "group": "mis-con",
+    "label": "MIS(Con)",
+    "sortOrder": 16
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "year",
+    "label": "Year",
+    "type": "year",
+    "required": true
+   },
+   {
+    "key": "quarter",
+    "label": "Quarter",
+    "type": "select",
+    "options": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4"
+    ],
+    "required": true
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "quarterly-supplimentary-report-02",
+  "name": "Quarterly Supplimentary Report-02",
+  "groups": [
+   {
+    "group": "mis-con",
+    "label": "MIS(Con)",
+    "sortOrder": 17
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "year",
+    "label": "Year",
+    "type": "year",
+    "required": true
+   },
+   {
+    "key": "quarter",
+    "label": "Quarter",
+    "type": "select",
+    "options": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4"
+    ],
+    "required": true
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "quarterly-supplimentary-report-03",
+  "name": "Quarterly Supplimentary Report-03",
+  "groups": [
+   {
+    "group": "mis-con",
+    "label": "MIS(Con)",
+    "sortOrder": 18
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "year",
+    "label": "Year",
+    "type": "year",
+    "required": true
+   },
+   {
+    "key": "quarter",
+    "label": "Quarter",
+    "type": "select",
+    "options": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4"
+    ],
+    "required": true
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "head-ofice-consoledation-process",
+  "name": "Head Ofice Consoledation Process",
+  "groups": [
+   {
+    "group": "mis-con",
+    "label": "MIS(Con)",
+    "sortOrder": 19
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "fund-management",
+  "name": "Fund Management",
+  "groups": [
+   {
+    "group": "mis-con",
+    "label": "MIS(Con)",
+    "sortOrder": 20
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "pomis3-employment-report",
+  "name": "POMIS3 Employment Report",
+  "groups": [
+   {
+    "group": "mis-con",
+    "label": "MIS(Con)",
+    "sortOrder": 21
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "mra-report",
+  "name": "MRA Report",
+  "groups": [
+   {
+    "group": "mra",
+    "label": "MRA",
+    "sortOrder": 1
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "year",
+    "label": "Year",
+    "type": "year",
+    "required": true
+   },
+   {
+    "key": "halfYear",
+    "label": "Half Year",
+    "type": "select",
+    "options": [
+     "January-June",
+     "July-December"
+    ],
+    "required": true
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "mra-reports-new",
+  "name": "MRA Reports (New)",
+  "groups": [
+   {
+    "group": "mra",
+    "label": "MRA",
+    "sortOrder": 2
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "year",
+    "label": "Year",
+    "type": "year",
+    "required": true
+   },
+   {
+    "key": "halfYear",
+    "label": "Half Year",
+    "type": "select",
+    "options": [
+     "January-June",
+     "July-December"
+    ],
+    "required": true
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "half-yearly-savings-statement-mra-mis-3a",
+  "name": "Half Yearly Savings Statement (MRA MIS-3A)",
+  "groups": [
+   {
+    "group": "mra",
+    "label": "MRA",
+    "sortOrder": 3
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "year",
+    "label": "Year",
+    "type": "year",
+    "required": true
+   },
+   {
+    "key": "halfYear",
+    "label": "Half Year",
+    "type": "select",
+    "options": [
+     "January-June",
+     "July-December"
+    ],
+    "required": true
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "mramis3b-report",
+  "name": "MRAMIS3B Report",
+  "groups": [
+   {
+    "group": "mra",
+    "label": "MRA",
+    "sortOrder": 4
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "year",
+    "label": "Year",
+    "type": "year",
+    "required": true
+   },
+   {
+    "key": "halfYear",
+    "label": "Half Year",
+    "type": "select",
+    "options": [
+     "January-June",
+     "July-December"
+    ],
+    "required": true
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "half-yearly-savings-statement-mra-mis-3b",
+  "name": "Half Yearly Savings Statement (MRA MIS-3B)",
+  "groups": [
+   {
+    "group": "mra",
+    "label": "MRA",
+    "sortOrder": 5
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "year",
+    "label": "Year",
+    "type": "year",
+    "required": true
+   },
+   {
+    "key": "halfYear",
+    "label": "Half Year",
+    "type": "select",
+    "options": [
+     "January-June",
+     "July-December"
+    ],
+    "required": true
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "half-yearly-loan-statement-mra-mis-4a",
+  "name": "Half Yearly Loan Statement (MRA MIS-4A)",
+  "groups": [
+   {
+    "group": "mra",
+    "label": "MRA",
+    "sortOrder": 6
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "year",
+    "label": "Year",
+    "type": "year",
+    "required": true
+   },
+   {
+    "key": "halfYear",
+    "label": "Half Year",
+    "type": "select",
+    "options": [
+     "January-June",
+     "July-December"
+    ],
+    "required": true
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "half-yearly-loan-statement-mra-mis-4b",
+  "name": "Half Yearly Loan Statement(MRA MIS-4B)",
+  "groups": [
+   {
+    "group": "mra",
+    "label": "MRA",
+    "sortOrder": 7
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "year",
+    "label": "Year",
+    "type": "year",
+    "required": true
+   },
+   {
+    "key": "halfYear",
+    "label": "Half Year",
+    "type": "select",
+    "options": [
+     "January-June",
+     "July-December"
+    ],
+    "required": true
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "mracdb-03-report",
+  "name": "MRACDB 03 Report",
+  "groups": [
+   {
+    "group": "mra",
+    "label": "MRA",
+    "sortOrder": 8
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "year",
+    "label": "Year",
+    "type": "year",
+    "required": true
+   },
+   {
+    "key": "halfYear",
+    "label": "Half Year",
+    "type": "select",
+    "options": [
+     "January-June",
+     "July-December"
+    ],
+    "required": true
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "branch-wise-loan-information",
+  "name": "Branch Wise Loan Information",
+  "groups": [
+   {
+    "group": "mra",
+    "label": "MRA",
+    "sortOrder": 9
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "branch-wise-loan-information-con",
+  "name": "Branch Wise Loan Information(Con)",
+  "groups": [
+   {
+    "group": "mra",
+    "label": "MRA",
+    "sortOrder": 10
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "overdue-ageing-disburse-date",
+  "name": "Overdue Ageing(Disburse Date)",
+  "groups": [
+   {
+    "group": "pksf",
+    "label": "PKSF",
+    "sortOrder": 2
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "working-log-info",
+  "name": "Working Log Info",
+  "groups": [
+   {
+    "group": "pksf",
+    "label": "PKSF",
+    "sortOrder": 4
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "pomis-3-overdueageing-dsk",
+  "name": "POMIS-3(OverDueAgeing_DSK)",
+  "groups": [
+   {
+    "group": "pksf",
+    "label": "PKSF",
+    "sortOrder": 6
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "provision-calculation",
+  "name": "Provision Calculation",
+  "groups": [
+   {
+    "group": "pksf",
+    "label": "PKSF",
+    "sortOrder": 11
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "pomis-target-achivement",
+  "name": "POMIS Target Achivement",
+  "groups": [
+   {
+    "group": "pksf",
+    "label": "PKSF",
+    "sortOrder": 12
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "year",
+    "label": "Year",
+    "type": "year",
+    "required": true
+   },
+   {
+    "key": "month",
+    "label": "Month",
+    "type": "month",
+    "required": true
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "staff-profile-report",
+  "name": "Staff Profile Report",
+  "groups": [
+   {
+    "group": "pksf",
+    "label": "PKSF",
+    "sortOrder": 13
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "pomis-3-overdueageingoverduetype",
+  "name": "POMIS-3(OverDueAgeingOverdueType)",
+  "groups": [
+   {
+    "group": "pksf",
+    "label": "PKSF",
+    "sortOrder": 14
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "quarterly-supplymentary-report-01",
+  "name": "Quarterly Supplymentary Report-01",
+  "groups": [
+   {
+    "group": "pksf",
+    "label": "PKSF",
+    "sortOrder": 15
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "year",
+    "label": "Year",
+    "type": "year",
+    "required": true
+   },
+   {
+    "key": "quarter",
+    "label": "Quarter",
+    "type": "select",
+    "options": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4"
+    ],
+    "required": true
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "quarterly-supplymentary-report-02",
+  "name": "Quarterly Supplymentary Report-02",
+  "groups": [
+   {
+    "group": "pksf",
+    "label": "PKSF",
+    "sortOrder": 16
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "year",
+    "label": "Year",
+    "type": "year",
+    "required": true
+   },
+   {
+    "key": "quarter",
+    "label": "Quarter",
+    "type": "select",
+    "options": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4"
+    ],
+    "required": true
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "quarterly-supplymentary-report-03",
+  "name": "Quarterly Supplymentary Report-03",
+  "groups": [
+   {
+    "group": "pksf",
+    "label": "PKSF",
+    "sortOrder": 17
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "year",
+    "label": "Year",
+    "type": "year",
+    "required": true
+   },
+   {
+    "key": "quarter",
+    "label": "Quarter",
+    "type": "select",
+    "options": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4"
+    ],
+    "required": true
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "product-list",
+  "name": "Product List",
+  "groups": [
+   {
+    "group": "other",
+    "label": "Other (permission catalog / page buttons)",
+    "sortOrder": 1
+   }
+  ],
+  "params": [],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": false
+ },
+ {
+  "slug": "disbursement-register",
+  "name": "Disbursement Register",
+  "groups": [
+   {
+    "group": "other",
+    "label": "Other (permission catalog / page buttons)",
+    "sortOrder": 2
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": false
+ },
+ {
+  "slug": "loan-ledger",
+  "name": "Loan Ledger",
+  "groups": [
+   {
+    "group": "other",
+    "label": "Other (permission catalog / page buttons)",
+    "sortOrder": 3
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "memberId",
+    "label": "Member",
+    "type": "autocomplete",
+    "source": "members",
+    "dependsOn": "centerId",
+    "required": true
+   },
+   {
+    "key": "productId",
+    "label": "Product",
+    "type": "select",
+    "source": "products"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": false
+ },
+ {
+  "slug": "saving-ledger",
+  "name": "Saving Ledger",
+  "groups": [
+   {
+    "group": "other",
+    "label": "Other (permission catalog / page buttons)",
+    "sortOrder": 4
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "memberId",
+    "label": "Member",
+    "type": "autocomplete",
+    "source": "members",
+    "dependsOn": "centerId",
+    "required": true
+   },
+   {
+    "key": "productId",
+    "label": "Product",
+    "type": "select",
+    "source": "products"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": false
+ },
+ {
+  "slug": "staffwise-specialsavings",
+  "name": "StaffWise SpecialSavings",
+  "groups": [
+   {
+    "group": "other",
+    "label": "Other (permission catalog / page buttons)",
+    "sortOrder": 5
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "employeeId",
+    "label": "Employee",
+    "type": "select",
+    "source": "employees",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": false
+ },
+ {
+  "slug": "loan-approval-report",
+  "name": "Loan Approval Report",
+  "groups": [
+   {
+    "group": "other",
+    "label": "Other (permission catalog / page buttons)",
+    "sortOrder": 6
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": false
+ },
+ {
+  "slug": "weekly-monitoring-report",
+  "name": "Weekly Monitoring Report",
+  "groups": [
+   {
+    "group": "other",
+    "label": "Other (permission catalog / page buttons)",
+    "sortOrder": 7
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": false
+ },
+ {
+  "slug": "monthly-collections-sheet-with-savings",
+  "name": "Monthly Collections Sheet With savings",
+  "groups": [
+   {
+    "group": "other",
+    "label": "Other (permission catalog / page buttons)",
+    "sortOrder": 8
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": false
+ },
+ {
+  "slug": "monthly-loan-collection-sheet",
+  "name": "Monthly Loan Collection Sheet",
+  "groups": [
+   {
+    "group": "other",
+    "label": "Other (permission catalog / page buttons)",
+    "sortOrder": 9
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": false
+ },
+ {
+  "slug": "pomis1hq-consolidate-report",
+  "name": "POMIS1HQ Consolidate Report",
+  "groups": [
+   {
+    "group": "other",
+    "label": "Other (permission catalog / page buttons)",
+    "sortOrder": 10
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": false
+ },
+ {
+  "slug": "pomis2hq-consolidate-report",
+  "name": "POMIS2HQ Consolidate Report",
+  "groups": [
+   {
+    "group": "other",
+    "label": "Other (permission catalog / page buttons)",
+    "sortOrder": 11
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": false
+ },
+ {
+  "slug": "notes-to-balance-sheet-dmf-poims-5a-1-and-2",
+  "name": "Notes to Balance Sheet (DMF, POIMS-5A_1&2)",
+  "groups": [
+   {
+    "group": "other",
+    "label": "Other (permission catalog / page buttons)",
+    "sortOrder": 12
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": false
+ },
+ {
+  "slug": "notes-to-balance-sheet-loan-pomis-5a-4",
+  "name": "Notes to Balance Sheet (Loan,POMIS-5A_4)",
+  "groups": [
+   {
+    "group": "other",
+    "label": "Other (permission catalog / page buttons)",
+    "sortOrder": 13
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": false
+ },
+ {
+  "slug": "overdue-classification",
+  "name": "Overdue Classification",
+  "groups": [
+   {
+    "group": "other",
+    "label": "Other (permission catalog / page buttons)",
+    "sortOrder": 14
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": false
+ },
+ {
+  "slug": "pomis5a",
+  "name": "POMIS5A",
+  "groups": [
+   {
+    "group": "other",
+    "label": "Other (permission catalog / page buttons)",
+    "sortOrder": 15
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": false
+ },
+ {
+  "slug": "term-deposit-staff-wise",
+  "name": "Term Deposit (Staff Wise)",
+  "groups": [
+   {
+    "group": "other",
+    "label": "Other (permission catalog / page buttons)",
+    "sortOrder": 16
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "employeeId",
+    "label": "Employee",
+    "type": "select",
+    "source": "employees",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": false
+ },
+ {
+  "slug": "loan-and-savings-coll-report-borrower-wise",
+  "name": "Loan & Savings Coll. Report (Borrower Wise)",
+  "groups": [
+   {
+    "group": "other",
+    "label": "Other (permission catalog / page buttons)",
+    "sortOrder": 17
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": false
+ },
+ {
+  "slug": "loan-and-savings-collection-samity-wise",
+  "name": "Loan & Savings Collection(Samity Wise)",
+  "groups": [
+   {
+    "group": "other",
+    "label": "Other (permission catalog / page buttons)",
+    "sortOrder": 18
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "centerId",
+    "label": "Samity",
+    "type": "select",
+    "source": "centers",
+    "dependsOn": "officeId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": false
+ },
+ {
+  "slug": "withdrawal-info",
+  "name": "Withdrawal Info",
+  "groups": [
+   {
+    "group": "other",
+    "label": "Other (permission catalog / page buttons)",
+    "sortOrder": 19
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": false
+ },
+ {
+  "slug": "acc-vouchers",
+  "name": "Vouchers",
+  "groups": [
+   {
+    "group": "accounts",
+    "label": "Account Reports",
+    "sortOrder": 1
+   }
+  ],
+  "params": [
+   {
+    "key": "dateFrom",
+    "label": "TrxDate",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "TrxDateTo",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "voucherType",
+    "label": "Voucher Type",
+    "type": "select",
+    "source": "lookups/voucher-types"
+   },
+   {
+    "key": "voucherNo",
+    "label": "Voucher No",
+    "type": "select",
+    "source": "vouchers"
+   },
+   {
+    "key": "viewAll",
+    "label": "View All Voucher",
+    "type": "checkbox"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "acc-code-trial-balance",
+  "name": "AccountCodeWise Trial Balance",
+  "groups": [
+   {
+    "group": "accounts",
+    "label": "Account Reports",
+    "sortOrder": 2
+   }
+  ],
+  "params": [
+   {
+    "key": "accLevel",
+    "label": "Account Level",
+    "type": "select",
+    "options": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "required": true
+   },
+   {
+    "key": "accountCode",
+    "label": "AccountCode",
+    "type": "autocomplete",
+    "source": "acc-charts"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "ViewOfficeWise",
+   "ViewAccountCodeWise"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "acc-general-ledger",
+  "name": "General Ledger",
+  "groups": [
+   {
+    "group": "accounts",
+    "label": "Account Reports",
+    "sortOrder": 3
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "accLevel",
+    "label": "Acc Level",
+    "type": "select",
+    "options": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "required": true
+   },
+   {
+    "key": "accountCode",
+    "label": "Account Code",
+    "type": "autocomplete",
+    "source": "acc-charts"
+   }
+  ],
+  "buttons": [
+   "View",
+   "Export"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "acc-cash-book",
+  "name": "Cash Book",
+  "groups": [
+   {
+    "group": "accounts",
+    "label": "Account Reports",
+    "sortOrder": 4
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "accLevel",
+    "label": "Acc Level",
+    "type": "select",
+    "options": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "required": true
+   }
+  ],
+  "buttons": [
+   "View",
+   "P_View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "acc-reconcile",
+  "name": "Reconcile Report",
+  "groups": [
+   {
+    "group": "accounts",
+    "label": "Account Reports",
+    "sortOrder": 5
+   }
+  ],
+  "params": [
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "acc-cash-at-bank",
+  "name": "Cash At Bank",
+  "groups": [
+   {
+    "group": "accounts",
+    "label": "Account Reports",
+    "sortOrder": 6
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "accLevel",
+    "label": "Acc Level",
+    "type": "select",
+    "options": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "required": true
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "acc-clean-cash",
+  "name": "Clean Cash Book",
+  "groups": [
+   {
+    "group": "accounts",
+    "label": "Account Reports",
+    "sortOrder": 7
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "accLevel",
+    "label": "Acc Level",
+    "type": "select",
+    "options": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "required": true
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "acc-trial-balance",
+  "name": "Trial Balance",
+  "groups": [
+   {
+    "group": "accounts",
+    "label": "Account Reports",
+    "sortOrder": 8
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "accLevel",
+    "label": "Acc Level",
+    "type": "select",
+    "options": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "required": true
+   },
+   {
+    "key": "exceptHeadOffice",
+    "label": "Except HeadOffice",
+    "type": "checkbox"
+   },
+   {
+    "key": "exceptProjectOffice",
+    "label": "Except ProjectOffice",
+    "type": "checkbox"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "acc-trial-balance-office",
+  "name": "Trial Balance(Office)",
+  "groups": [
+   {
+    "group": "accounts",
+    "label": "Account Reports",
+    "sortOrder": 9
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "accLevel",
+    "label": "Acc Level",
+    "type": "select",
+    "options": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "required": true
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "acc-trial-balance-admin",
+  "name": "Trial Balance(Admin Cost)",
+  "groups": [
+   {
+    "group": "accounts",
+    "label": "Account Reports",
+    "sortOrder": 10
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "accLevel",
+    "label": "Acc Level",
+    "type": "select",
+    "options": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "required": true
+   },
+   {
+    "key": "exceptHeadOffice",
+    "label": "Except HeadOffice",
+    "type": "checkbox"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "acc-target-achievement",
+  "name": "Target Acheivement Report",
+  "groups": [
+   {
+    "group": "accounts",
+    "label": "Account Reports",
+    "sortOrder": 11
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "year",
+    "label": "Year",
+    "type": "year",
+    "required": true
+   },
+   {
+    "key": "month",
+    "label": "Month",
+    "type": "month",
+    "required": true
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "acc-receive-payment",
+  "name": "Receive Payment",
+  "groups": [
+   {
+    "group": "accounts",
+    "label": "Account Reports",
+    "sortOrder": 12
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "wise",
+    "label": "",
+    "type": "radio",
+    "options": [
+     "Zone Wise",
+     "Program/Project"
+    ]
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "accLevel",
+    "label": "Acc Level",
+    "type": "select",
+    "options": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "required": true
+   },
+   {
+    "key": "exceptHeadOffice",
+    "label": "Except HeadOffice",
+    "type": "checkbox"
+   },
+   {
+    "key": "exceptProjectOffice",
+    "label": "Except ProjectOffice",
+    "type": "checkbox"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "acc-receive-payment-office",
+  "name": "Receive Payment(Office)",
+  "groups": [
+   {
+    "group": "accounts",
+    "label": "Account Reports",
+    "sortOrder": 13
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "accLevel",
+    "label": "Acc Level",
+    "type": "select",
+    "options": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "required": true
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "acc-receive-payment-admin",
+  "name": "Receive Payment(Admin Cost)",
+  "groups": [
+   {
+    "group": "accounts",
+    "label": "Account Reports",
+    "sortOrder": 14
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "accLevel",
+    "label": "Acc Level",
+    "type": "select",
+    "options": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "required": true
+   },
+   {
+    "key": "exceptHeadOffice",
+    "label": "Except HeadOffice",
+    "type": "checkbox"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "acc-income-expenditure",
+  "name": "Income Expenditure",
+  "groups": [
+   {
+    "group": "accounts",
+    "label": "Account Reports",
+    "sortOrder": 15
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "wise",
+    "label": "",
+    "type": "radio",
+    "options": [
+     "Zone Wise",
+     "Program/Project"
+    ]
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "accLevel",
+    "label": "Acc Level",
+    "type": "select",
+    "options": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "required": true
+   },
+   {
+    "key": "exceptHeadOffice",
+    "label": "Except HeadOffice",
+    "type": "checkbox"
+   },
+   {
+    "key": "exceptProjectOffice",
+    "label": "Except ProjectOffice",
+    "type": "checkbox"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "acc-income-expenditure-office",
+  "name": "Income Expenditure(Office)",
+  "groups": [
+   {
+    "group": "accounts",
+    "label": "Account Reports",
+    "sortOrder": 16
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "accLevel",
+    "label": "Acc Level",
+    "type": "select",
+    "options": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "required": true
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "acc-balance-sheet",
+  "name": "Balance Sheet",
+  "groups": [
+   {
+    "group": "accounts",
+    "label": "Account Reports",
+    "sortOrder": 17
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "wise",
+    "label": "",
+    "type": "radio",
+    "options": [
+     "Zone Wise",
+     "Program/Project"
+    ]
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "accLevel",
+    "label": "Acc Level",
+    "type": "select",
+    "options": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "required": true
+   },
+   {
+    "key": "exceptHeadOffice",
+    "label": "Except HeadOffice",
+    "type": "checkbox"
+   },
+   {
+    "key": "exceptProjectOffice",
+    "label": "Except ProjectOffice",
+    "type": "checkbox"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "acc-balance-sheet-office",
+  "name": "Balance Sheet(Office)",
+  "groups": [
+   {
+    "group": "accounts",
+    "label": "Account Reports",
+    "sortOrder": 18
+   }
+  ],
+  "params": [
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices",
+    "required": true
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "accLevel",
+    "label": "Acc Level",
+    "type": "select",
+    "options": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "required": true
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "acc-budget",
+  "name": "Budget Report",
+  "groups": [
+   {
+    "group": "accounts",
+    "label": "Account Reports",
+    "sortOrder": 19
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "acc-weekly-cash-flow",
+  "name": "Weekly Cash Flow",
+  "groups": [
+   {
+    "group": "accounts",
+    "label": "Account Reports",
+    "sortOrder": 20
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "accLevel",
+    "label": "Acc Level",
+    "type": "select",
+    "options": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "required": true
+   },
+   {
+    "key": "week",
+    "label": "Week",
+    "type": "select",
+    "source": "lookups/weeks",
+    "required": true
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "acc-statement-of-affairs",
+  "name": "Statement of Affairs",
+  "groups": [
+   {
+    "group": "accounts",
+    "label": "Account Reports",
+    "sortOrder": 21
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "accLevel",
+    "label": "Acc Level",
+    "type": "select",
+    "options": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "required": true
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "acc-closing-affairs",
+  "name": "Closing Affairs",
+  "groups": [
+   {
+    "group": "accounts",
+    "label": "Account Reports",
+    "sortOrder": 22
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "accLevel",
+    "label": "Acc Level",
+    "type": "select",
+    "options": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "required": true
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "acc-product-interest",
+  "name": "Product Interest",
+  "groups": [
+   {
+    "group": "accounts",
+    "label": "Account Reports",
+    "sortOrder": 23
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "accLevel",
+    "label": "Acc Level",
+    "type": "select",
+    "options": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "required": true
+   },
+   {
+    "key": "accountCode",
+    "label": "Account Code",
+    "type": "autocomplete",
+    "source": "acc-charts"
+   },
+   {
+    "key": "interestRate",
+    "label": "Interest Rate",
+    "type": "number",
+    "default": 0
+   },
+   {
+    "key": "dateFrom",
+    "label": "Date From",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ },
+ {
+  "slug": "acc-notes",
+  "name": "Note Reports",
+  "groups": [
+   {
+    "group": "accounts",
+    "label": "Account Reports",
+    "sortOrder": 24
+   }
+  ],
+  "params": [
+   {
+    "key": "headOfficeId",
+    "label": "Head Office",
+    "type": "readonly",
+    "source": "offices?level=1"
+   },
+   {
+    "key": "zoneId",
+    "label": "Zone Office",
+    "type": "select",
+    "source": "offices?level=2"
+   },
+   {
+    "key": "areaId",
+    "label": "Area Office",
+    "type": "select",
+    "source": "offices?level=3",
+    "dependsOn": "zoneId"
+   },
+   {
+    "key": "officeId",
+    "label": "Office",
+    "type": "select",
+    "source": "offices?level=4",
+    "dependsOn": "areaId"
+   },
+   {
+    "key": "dateTo",
+    "label": "Date To",
+    "type": "date",
+    "required": true,
+    "default": "businessDate"
+   },
+   {
+    "key": "noteId",
+    "label": "Note",
+    "type": "select",
+    "source": "acc-notes"
+   }
+  ],
+  "buttons": [
+   "View"
+  ],
+  "inMenu": true
+ }
+]
