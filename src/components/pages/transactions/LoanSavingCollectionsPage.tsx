@@ -13,7 +13,7 @@ import { api, errorMessage } from "@/lib/api";
 import { useCanWrite, useSession } from "@/lib/auth";
 import { formatMoney, sumMoney } from "@/lib/format";
 import { useData } from "@/lib/useApi";
-import { toNumber, type Row } from "@/lib/util";
+import { getPath, toNumber, type Row } from "@/lib/util";
 import { applyChange } from "@/components/ui/Field";
 
 interface Entry {
@@ -31,6 +31,10 @@ const pickerFields: FieldDef[] = [
 ];
 
 const money = (v: string) => /^\d*\.?\d*$/.test(v);
+
+/** Rows may embed `member` / `product` objects or carry flat `memberCode` / `productCode` keys. */
+const either = (key: string, label: string, flatKey: string) =>
+  c(key, label, "text", { render: (r: Row) => String(getPath(r, key) ?? r[flatKey] ?? "") });
 
 /** Member-wise collection: all loans and savings of one member in one entry; entries are staged, then saved. */
 export function LoanSavingCollectionsPage() {
@@ -241,14 +245,15 @@ export function LoanSavingCollectionsPage() {
         query={picker.centerId ? { centerId: picker.centerId as number } : {}}
         reloadKey={reloadKey}
         columns={[
-          c("center.code", "Samity Code"),
-          c("member.code", "Member Code"),
-          c("member.name", "Member Name"),
-          c("product.code", "Product Code"),
+          either("center.code", "Samity Code", "centerCode"),
+          either("member.code", "Member Code", "memberCode"),
+          either("member.name", "Member Name", "memberName"),
+          either("product.code", "Product Code", "productCode"),
           c("totalPaid", "Total Paid", "money"),
           c("deposit", "Deposit", "money"),
           c("withdrawal", "WithDrawal", "money"),
-          ...(canWrite ? [deleteColumn(removeSaved)] : []),
+          // Entries saved from the loan / savings sheets are listed but can only be changed on those sheets.
+          ...(canWrite ? [{ ...deleteColumn(removeSaved), render: (row: Row) => (row.editable === false ? <span title="Saved from a collection sheet">Sheet</span> : deleteColumn(removeSaved).render?.(row, 0)) }] : []),
         ]}
       />
     </PageFrame>

@@ -249,9 +249,9 @@ Agreed with the backend work (beyond the written contract):
   `{ accountNo }`; collection sheets take `append=true`; special loan rebates post `kind: "rebate"`.
 * Audit Log rows keep the changed values in `before` / `after` (`before.memberCode`, `after.debit` …); the
   inner key names on the five log screens are the frontend's guess and are listed in `src/config/modules/admin.ts`.
-* Open points sent to the backend: seed upazilas (required on the member form), member approval fees from the
-  member category, `fine` / `installmentNo` / `dueLoan` / `dueSc` on `members/{id}/summary` loans, and whether
-  Today's Collections should include sheet entries. Collection sheet rows may be flat (`memberCode`) or embedded
-  (`member.code`); both are read.
+* Resolved with the backend after the first real run: upazilas are seeded, pending members carry their category's
+  fees, `members/{id}/summary` loans carry `fine` / `installmentNo` / `dueLoan` / `dueSc`, and Today's Collections
+  lists sheet entries too (`source: "sheet"`, `editable: false`; those rows show "Sheet" instead of Delete).
+  Collection rows may be flat (`memberCode`) or embedded (`member.code`); both are read.
 * Help links live in the `help.links` setting: `{ manual, reportToolsManual, reportTools, memberPortal, mobileApp }`.
 * Lookup types use hyphens (`ident-type`, `marital-status`, `collection-type` with codes `R`/`S` …).
