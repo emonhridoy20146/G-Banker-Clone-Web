@@ -32,6 +32,7 @@ export function CrudFormPage({ page, id }: Props) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [failure, setFailure] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState<string | null>(null);
 
   const initial = useMemo(
     () => (editing ? (record ? { ...recordValues(fields, record), ...pickKeys(record, form.extraKeys) } : null) : defaultValues(fields, me)),
@@ -47,6 +48,7 @@ export function CrudFormPage({ page, id }: Props) {
     const problems = validate(fields, values, editing);
     setErrors(problems);
     setFailure(null);
+    setSaved(null);
     if (Object.keys(problems).length) return;
     const extraProblem = form.check?.(values);
     if (extraProblem) {
@@ -69,7 +71,11 @@ export function CrudFormPage({ page, id }: Props) {
           await api.upload(`${resource}/${savedId}/${field.uploadPath}`, data, "PUT");
         }
       }
-      router.push(page.route);
+      if (page.formOnly) {
+        setSaved("Saved successfully.");
+        setEdited(null);
+        setSaving(false);
+      } else router.push(page.route);
     } catch (err) {
       if (err instanceof ApiError) setErrors(err.fieldErrors());
       setFailure(errorMessage(err));
@@ -85,11 +91,12 @@ export function CrudFormPage({ page, id }: Props) {
   return (
     <PageFrame
       title={title}
-      crumbs={page.crumbs ? [...page.crumbs.slice(0, -1), editing ? "Edit" : "Create"] : undefined}
-      actions={<Link href={page.route}>Back to List</Link>}
+      crumbs={page.crumbs ? (page.formOnly ? page.crumbs : [...page.crumbs.slice(0, -1), editing ? "Edit" : "Create"]) : undefined}
+      actions={page.formOnly ? undefined : <Link href={page.route}>Back to List</Link>}
     >
       {loadError && <Alert kind="danger">{loadError.message}</Alert>}
       {failure && <Alert kind="danger">{failure}</Alert>}
+      {saved && <Alert kind="success">{saved}</Alert>}
       {loading && <p className="spinner-note">Loading…</p>}
       {values && extraProps && (
         <form onSubmit={submit} noValidate>

@@ -161,14 +161,18 @@ against the mock API; it still needs a pass against the real API once the backen
 - [x] MRA Entry: Welfare Activities, Remittance Activities, Training Summary, MFI Info
 
 ### Transactions
-- [ ] Disbursements: Loan Proposal, Loan Approvals Elegible, Loan Disbursements, Partial Disbursements
-- [ ] Collections: Loan Collections, Loan And Saving Collections, Special Loan Collections, Special Loan
+- [x] Disbursements: Loan Proposal (live loan calculation, employment table), Loan Approvals Elegible,
+      Loan Disbursements, Partial Disbursements
+- [x] Collections: Loan Collections, Loan And Saving Collections, Special Loan Collections, Special Loan
       Collections(Rebate), Savings Collections, Monthly Savings Collections, Special Savings Collections,
       Miscellaneous Entry
-- [ ] Corrections & Others: all 15 screens
+- [x] Corrections & Others: all 15 screens (loan / savings / disburse / summary corrections, member transfer
+      for the selected office, write-offs, account close, immature LTS, expire info, interest update,
+      accounting corrections, member correction)
+- [ ] Check the collection sheets against real backend data (totals, append mode)
 
 ### Transfers
-- [ ] Member Transfer, Employee Transfer, Disbursement Transfer, MemberCategory Transfer
+- [x] Member Transfer, Employee Transfer, Disbursement Transfer, MemberCategory Transfer
 
 ### Reports
 - [x] All report pages open with their parameter form (Ledger, General, Daily, Weekly, Monthly, MIS(Con), MRA, PKSF)
@@ -213,4 +217,9 @@ Agreed with the backend work (beyond the written contract):
   `{ id, code, name }` objects named after the id key (`centerId` → `center`).
 * Member addresses are nested objects `presentAddress` / `permanentAddress`; images go to
   `PUT /members/{id}/photo|thumb|signature` and come back as `photoUrl`, `thumbUrl`, `signatureUrl`.
+* Shapes the transaction screens assume (sent to the backend work for confirmation):
+  `GET /members/{id}/summary` → `{ member, loans: [...], savingsAccounts: [...] }` with loan figures
+  (`principalBalance`, `scBalance`, `dueLoan`, `dueSc`, `loanInstallment`, `scInstallment` …) and
+  savings figures (`accountNo`, `balance`, `savingsInstallment`); `GET /savings-accounts/next-no` →
+  `{ accountNo }`; collection sheets take `append=true`; special loan rebates post `kind: "rebate"`.
 * Lookup types use hyphens (`ident-type`, `marital-status`, `collection-type` with codes `R`/`S` …).

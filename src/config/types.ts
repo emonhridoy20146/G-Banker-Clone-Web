@@ -53,6 +53,11 @@ export interface FieldDef {
   editOnly?: boolean;
   /** Read-only on the edit form. */
   lockedOnEdit?: boolean;
+  /**
+   * Options read from a non-list endpoint that depends on other fields, e.g. a member's loans from
+   * `members/{id}/summary`. `path` returns null while a dependency is empty.
+   */
+  optionsFrom?: { path: (values: Row) => string | null; map: (data: unknown) => Option[] };
   /** Read-only value calculated from the other fields (Age, Total …); not sent. */
   compute?: (values: Row) => unknown;
   /** `image` fields: sub-path the file is PUT to after the record is saved (`photo` → `members/{id}/photo`). */
@@ -162,6 +167,8 @@ export interface CrudPage {
   crumbs?: string[];
   list: ListDef;
   form?: FormDef;
+  /** The route shows the create form itself (no list); after a save the form is cleared. */
+  formOnly?: boolean;
 }
 
 export interface CustomPage {

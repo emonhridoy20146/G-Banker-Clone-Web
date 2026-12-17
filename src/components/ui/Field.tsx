@@ -3,6 +3,7 @@
 import { useId } from "react";
 import type { FieldDef } from "@/config/types";
 import { dependencyParam, staticOptions, toOption, useOptions, type Option } from "@/lib/options";
+import { useData } from "@/lib/useApi";
 import { getPath, setPath, type Row } from "@/lib/util";
 import { Autocomplete } from "./Autocomplete";
 import { DateInput } from "./DateInput";
@@ -46,8 +47,17 @@ interface InputProps {
 
 function SelectInput({ field, values, onChange, disabled, id }: InputProps) {
   const parent = field.dependsOn ? getPath(values, field.dependsOn) : undefined;
-  const loaded = useOptions(field.options ? undefined : field.source, field.dependsOn, parent, field.dependsParam);
-  const options = field.options ? staticOptions(field.options) : loaded.options;
+  const fixed = field.options || field.optionsFrom;
+  const loaded = useOptions(fixed ? undefined : field.source, field.dependsOn, parent, field.dependsParam);
+  const fromPath = field.optionsFrom ? field.optionsFrom.path(values) : null;
+  const derived = useData<unknown>(fromPath);
+  const options = field.options
+    ? staticOptions(field.options)
+    : field.optionsFrom
+      ? derived.data !== undefined && fromPath
+        ? field.optionsFrom.map(derived.data)
+        : []
+      : loaded.options;
   const value = getPath(values, field.key);
   const empty = field.emptyLabel === undefined ? "Please Select" : field.emptyLabel;
   return (
@@ -61,7 +71,7 @@ function SelectInput({ field, values, onChange, disabled, id }: InputProps) {
         onChange(option ? option.value : null, option);
       }}
     >
-      {empty !== false && <option value="">{loaded.loading ? "Loading…" : empty}</option>}
+      {empty !== false && <option value="">{loaded.loading || derived.loading ? "Loading…" : empty}</option>}
       {options.map((o) => (
         <option key={String(o.value)} value={String(o.value)}>
           {o.label}

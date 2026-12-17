@@ -4,13 +4,15 @@ import { officesPages } from "./modules/offices";
 import { openingPages } from "./modules/opening";
 import { processPages } from "./modules/process";
 import { setupPages } from "./modules/setup";
+import { transactionsPages } from "./modules/transactions";
+import { transfersPages } from "./modules/transfers";
 import type { CrudPage, CustomPage, PageDef, ProcessPage } from "./types";
 
 /**
  * Every built page of the application. To add a screen, add its definition to the module file
  * under `src/config/modules/` (or a component under `src/components/pages/`) and list the module here.
  */
-export const pages: PageDef[] = [...setupPages, ...officesPages, ...membersPages, ...openingPages, ...processPages];
+export const pages: PageDef[] = [...setupPages, ...officesPages, ...membersPages, ...openingPages, ...transactionsPages, ...transfersPages, ...processPages];
 
 export interface CatalogEntry {
   key: string;
@@ -39,7 +41,7 @@ const catalogByKey = new Map(catalog.map((e) => [e.key, e]));
 
 function resolveDef(page: PageDef, subPath: string[]): Resolved | null {
   if (page.kind === "crud") {
-    if (subPath.length === 0) return { kind: "list", page };
+    if (subPath.length === 0) return page.formOnly ? { kind: "form", page } : { kind: "list", page };
     if (!page.form) return null;
     if (subPath.length === 1 && subPath[0] === "new") return { kind: "form", page };
     if (subPath.length === 2 && subPath[1] === "edit") return { kind: "form", page, id: subPath[0] };
