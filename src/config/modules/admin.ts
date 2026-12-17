@@ -155,7 +155,7 @@ const securityPages: PageDef[] = [
         {
           fields: [
             f.ac("employeeId", "Employee", "employees", { placeholder: "Type employee code or name", fill: { userName: "code", fullName: "name" }, lockedOnEdit: true }),
-            f.text("userName", "User Name", { required: true, readOnly: true }),
+            f.text("userName", "User Name", { required: true, lockedOnEdit: true, help: "Filled from the employee code." }),
             f.text("fullName", "Full Name", { required: true }),
             { key: "email", label: "Email", type: "email" },
             f.select("roleId", "Role", "roles", { required: true }),

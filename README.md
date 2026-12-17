@@ -46,6 +46,7 @@ can be opened and reviewed before the real API is ready; it has no business rule
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript check |
 | `npm run mock` | Mock API (see above) |
+| `npm test` | Unit tests (Vitest): form engine, page registry, money/date helpers, voucher and SMS rules |
 
 ### Deployment
 
@@ -135,7 +136,10 @@ against the mock API; it still needs a pass against the real API once the backen
 - [x] Report engine: parameter form for all 177 catalog reports, View / Export / variants, printable view, Print and PDF
 - [x] Process page engine
 - [x] Mock API for development
-- [ ] Automated tests (unit tests for the engines, a few end-to-end flows)
+- [x] Unit tests for the engines and helpers (`tests/`)
+- [ ] End-to-end tests against the real backend once it runs with seed data
+- [ ] Catalog-only pages without a screenshot or contract: Present Loan/Savings Details, Loan Collections SMS,
+      Daily Loan/Saving Collections, Saving Summary Correction List, Grid View (they show "not built yet")
 
 ### Home
 - [x] Dashboard: four status cards, year-wise bar chart, ratio pie chart, two classification tables
