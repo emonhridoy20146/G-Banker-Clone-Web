@@ -150,7 +150,7 @@ transaction date; the client never sends the date.
 | `corrections/disbursements` | `GET`, `POST { from: { loanId, errorDate }, to: { memberId, productId } }` | `…disburse-corrections` | |
 | `corrections/savings-accounts` | `GET`, `POST { from: { savingsAccountId }, to: { memberId, productId } }` | `…savingsummarycorrection` | |
 | `corrections/account-codes` | `GET ?date=&q=`, `PUT {voucherLineId} { accountId, debit, credit, narration }`, `POST` (mode add) | `…accounting-correction`, `…accounting-correction-code-add` | |
-| `write-offs` | LCD; `GET ?stage=eligible`; `POST write-offs/{loanId}/final` | `…writeoff-declaration`, `…writeoff-declaration-new` | |
+| `write-offs` | LCD; `GET ?stage=eligible`; `POST write-offs/{loanId}/final`; `GET`/`POST write-offs/{loanId}/recoveries` (body `{amount, transType, bankAccountId?, chequeNo?, remarks?}`; rule `LIMIT_EXCEEDED` above the written-off balance); `DELETE write-offs/recoveries/{trxId}` (same open day only) | `…writeoff-declaration`, `…writeoff-declaration-new` | |
 | `account-closes` | LC | `…close-accounts` | |
 | `immature-lts` | `GET ?savingsAccountId=`, `POST immature-lts/calc`, `POST` | `…immature-lts` | |
 | `expire-infos` | CRUD | `…expire-info` | |
