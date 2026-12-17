@@ -284,3 +284,20 @@ table.grid tfoot td { font-weight: 700; background: #f0f0f0; }
   .layout { padding: 0; display: block; }
   .report-sheet { border: 0; padding: 0; }
 }
+
+/* Security permission screens */
+.perm-section { margin-bottom: 18px; }
+table.grid th.check-col { width: 60px; }
+.form-grid.cols-2 > .form-group { grid-column: span 6; }
+.narrow-form { max-width: 460px; }
+.check-list { list-style: none; padding: 0; margin: 0 0 16px; columns: 3 240px; }
+.check-list li { padding: 3px 0; }
+.check-list label { font-weight: 400; cursor: pointer; }
+.card-row { display: flex; flex-wrap: wrap; gap: 20px; }
+.info-card { display: flex; flex-direction: column; gap: 6px; width: 300px; padding: 18px 20px; border: 1px solid #ddd; border-radius: 4px; background: #fff; color: inherit; box-shadow: 0 1px 2px rgba(0, 0, 0, .06); }
+.info-card:hover { border-color: var(--link); text-decoration: none; }
+.info-card strong { color: var(--link); font-size: 16px; }
+.mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; }
+.map-layout { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 18px; align-items: start; }
+.map-buttons { display: flex; flex-direction: column; gap: 10px; padding-top: 120px; }
+.map-scroll { max-height: 520px; overflow-y: auto; }

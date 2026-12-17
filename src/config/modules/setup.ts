@@ -133,6 +133,38 @@ export const setupPages: PageDef[] = [
   },
   {
     kind: "crud",
+    route: "/setup/holidays-office",
+    api: "holidays",
+    crumbs: ["Holiday", "Office"],
+    list: {
+      title: "Holiday List",
+      canEdit: false,
+      filters: [f.select("officeId", "Office", "offices", { default: "currentOffice", emptyLabel: "View All" })],
+      columns: [
+        c("holidayDate", "Holiday Date", "date"),
+        c("holidayType", "Type"),
+        c("description", "Description"),
+        c("office", "Office", "text", { render: (row) => (row.office ? String((row.office as { name?: string }).name ?? "") : "All Branch") }),
+      ],
+    },
+    form: {
+      title: "Specific Holiday Create",
+      columns: 2,
+      sections: [
+        {
+          columns: 1,
+          fields: [
+            f.select("officeId", "Office", "offices", { required: true, default: "currentOffice", span: 6 }),
+            f.select("holidayType", "Holiday Type", "lookups/holiday-type", { span: 6 }),
+            f.date("holidayDate", "Business Date", { required: true, default: "businessDate", span: 6 }),
+            f.text("description", "Description", { span: 6 }),
+          ],
+        },
+      ],
+    },
+  },
+  {
+    kind: "crud",
     route: "/setup/designations",
     api: "designations",
     crumbs: ["Designation", "Index"],

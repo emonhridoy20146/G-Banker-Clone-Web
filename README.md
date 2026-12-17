@@ -143,8 +143,9 @@ against the mock API; it still needs a pass against the real API once the backen
 ### Setup
 - [x] Products, Investors, Purposes, Holiday(All Branch)
 - [x] Designation, Approve Ceilling, Product Mapping (catalog-only pages, plain list + form)
-- [ ] Account Mapping (two-list assign screen)
-- [ ] Application Settings, Schedulers, FamilyGrace, Time Setup, Holidays per branch
+- [x] Account Mapping (two-list assign screen)
+- [x] Application Settings (key / value editor), Holidays per branch
+- [ ] Schedulers, FamilyGrace, Time Setup (no screenshot or contract yet; they show "not built yet")
 
 ### Offices
 - [x] Offices, Samitys, Samitys(Branch), Employees, Working Log Info
@@ -179,7 +180,7 @@ against the mock API; it still needs a pass against the real API once the backen
 - [ ] Review each report's printed layout as the backend implements it
 
 ### Accounts
-- [ ] Chart Of Accounts, Voucher Entries, Reconcile Entries, Budget, BatchPosting, Note Entries,
+- [x] Chart Of Accounts, Voucher Entries (line editor, Save only when debit = credit), Reconcile Entries, Budget, BatchPosting, Note Entries,
       Budget Particular, Target Achievement
 - [x] Account Reports: all 24 parameter forms (through the report engine)
 
@@ -187,16 +188,17 @@ against the mock API; it still needs a pass against the real API once the backen
 - [x] Post To Ledger, Start Work Process, Add Half Yearly Saving Interest, Voucher Collections, Complete Work
       Process, LLP Voucher Process (with Preview), Monthly Process, Year Closing, Half Yearly Saving Interest,
       Pre Year Closing
-- [ ] Manage Day Initial
+- [x] Manage Day Initial
 
 ### Security
-- [ ] Organization Wise Page Permission, Security Permission, User List, Employee Office Mapping,
+- [x] Organization Wise Page Permission, Security Permission, User List, Employee Office Mapping,
       Change Password, Audit Trail, SMS Config, SMS Loig, PNM Loig
 
 ### Help, Audit Log, SMS
-- [ ] Help pages (manual and download links)
-- [ ] Audit Log: five correction logs
-- [ ] Send SMS, Send SMS(Bulk), SMS Report, Sent Log SMS Summary
+- [x] Help pages (links come from the `help.links` application setting)
+- [x] Audit Log: five correction logs
+- [x] Send SMS, Send SMS(Bulk), SMS Report, Sent Log SMS Summary
+- [ ] SMS Billing (needs a billing endpoint)
 
 ## Decisions and open points
 
@@ -222,4 +224,7 @@ Agreed with the backend work (beyond the written contract):
   (`principalBalance`, `scBalance`, `dueLoan`, `dueSc`, `loanInstallment`, `scInstallment` …) and
   savings figures (`accountNo`, `balance`, `savingsInstallment`); `GET /savings-accounts/next-no` →
   `{ accountNo }`; collection sheets take `append=true`; special loan rebates post `kind: "rebate"`.
+* Audit Log rows keep the changed values in `before` / `after` (`before.memberCode`, `after.debit` …); the
+  inner key names on the five log screens are the frontend's guess and are listed in `src/config/modules/admin.ts`.
+* Help links live in the `help.links` setting: `{ manual, reportToolsManual, reportTools, memberPortal, mobileApp }`.
 * Lookup types use hyphens (`ident-type`, `marital-status`, `collection-type` with codes `R`/`S` …).
