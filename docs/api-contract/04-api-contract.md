@@ -110,14 +110,14 @@ delete, and so on. The **page key** column is the permission that guards the res
 | `passbook-stocks` | CRUD | `members.member-passbook-stock` | |
 | `member-categories` | CRUD | `members.member-categories` | |
 | `passbook-registers` | CRUD | `members.memberpassbook` | filters `dateFrom`, `dateTo`. |
-| `members` | CRUD | `members.members` | filters `dateFrom`, `dateTo` (joining date), `type`, `status`, `centerId`; `view=basic` for Only Members Info. New members are created with status `pending`. |
+| `members` | CRUD | `members.members` | filters `dateFrom`, `dateTo` (joining date), `type`, `status`, `centerId`; `view=basic` for Only Members Info. New members are created with status `pending`; while pending, `admissionFee`, `passbookFee` and `loanFormFee` carry the fees of the member's category (what the approval screen proposes). |
 | `members/{id}/approve`, `members/{id}/reject` | `POST` | `members.member-approvals` | Approve charges admission / passbook / loan-form fees (returned in the list as `admissionFee`, `passBookFee`, `loanFormFee`). |
 | `members/{id}/photo`, `/thumb`, `/signature` | `PUT` multipart field `file` (max 100 KB, jpeg/png) → `{ data: { fileId, url } }` | `members.members` | |
 | `members/{id}/details` | `GET` → `{ data: { familyMembers[], house, land, asset, other, legacy } }` | `members.member-details` | |
 | `members/{id}/details/family-members` | CRUD | `members.member-details` | |
 | `members/{id}/details/house`, `/land`, `/asset`, `/other` | `PUT` (upsert) | `members.member-details` | |
 | `members/search?q=&centerId=` | `GET` → max 20 `{ id, code, name, centerId, photoUrl, signatureUrl }` | any member-related page | Autocomplete used across transaction forms. |
-| `members/{id}/summary` | `GET` → `{ data: { member, loans[], savingsAccounts[] } }` | any transaction page | Feeds "Loan List" / "Saving List" and the read-only boxes of special collection forms. |
+| `members/{id}/summary` | `GET` → `{ data: { member, loans[], savingsAccounts[] } }`; each loan adds `principalBalance`, `scBalance`, `installmentNo`, `dueLoan`, `dueSc` (due as of the open day) and `fine` (always `0.00`: no fine rule) | any transaction page | Feeds "Loan List" / "Saving List" and the read-only boxes of special collection forms. |
 
 ### 3.4 Opening Entries
 
@@ -141,7 +141,7 @@ transaction date; the client never sends the date.
 | `loans/{id}/partial-disburse` | `POST { amount, … }` | `disbursements.partial-disbursements` | |
 | `collections/loan-sheet` | `GET ?centerId=&productId=&sort=&order=` → rows `{ loanId, member, product, loanTerm, installmentNo, loanInstallment, scInstallment, dueLoan, dueSc, principalBalance, loanPaid, scPaid, total }`; `POST { centerId, rows: [{ loanId, loanPaid, scPaid }] }` | `collections.loan-collections` | `POST …/loan-sheet/fill?percent=50` implements the `50%` button server-side (optional; the UI may compute it). |
 | `collections/savings-sheet` | `GET ?centerId=&scheme=general|monthly`; `POST { centerId, rows: [{ savingsAccountId, deposit, withdrawal }] }` | `collections.savings-collections`, `collections.monthly-savings-collections` | |
-| `collections` | `GET ?centerId=&memberId=` (today's entries); `POST { memberId, loans: [{ loanId, totalPaid }], savings: [{ savingsAccountId, deposit, withdrawal }] }`; `PUT/DELETE collections/{id}` | `collections.loan-and-saving-collections` | |
+| `collections` | `GET ?centerId=&memberId=` (all of today's entries, member-wise and samity sheet; rows are flat with `memberCode`, `memberName`, `productCode`, plus `source` `member`/`sheet` and `editable`, true only for member-wise rows); `POST { memberId, loans: [{ loanId, totalPaid }], savings: [{ savingsAccountId, deposit, withdrawal }] }`; `PUT/DELETE collections/{id}` | `collections.loan-and-saving-collections` | |
 | `special-loan-collections` | LCD + `GET {id}` | `collections.special-loan-collections` | `kind=rebate` list/create for Rebate & Transfer (`trxType: rebate|transfer`). Body `{ loanId, trxType, totalPaid, bankAccountId?, chequeNo? }`; the server splits principal / service charge. |
 | `special-savings-collections` | LCD | `collections.special-savings-collections` | body `{ savingsAccountId, savingInstallment, withdrawal, penalty, transType, bankAccountId?, chequeNo? }`. |
 | `miscellaneous-entries` | CRUD | `collections.miscellaneous-entry` | |
