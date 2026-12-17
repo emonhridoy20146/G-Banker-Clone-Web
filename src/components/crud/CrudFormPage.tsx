@@ -2,14 +2,15 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useState, type FormEvent } from "react";
+import { useCallback, useMemo, useState, type FormEvent } from "react";
 import type { CrudPage } from "@/config/types";
 import { Alert, PageFrame } from "@/components/ui/PageFrame";
 import { api, ApiError, errorMessage } from "@/lib/api";
 import { useCanWrite, useSession } from "@/lib/auth";
 import { useData } from "@/lib/useApi";
-import type { Row } from "@/lib/util";
+import { getPath, type Row } from "@/lib/util";
 import { allFields, defaultValues, FormSections, recordValues, toBody, validate } from "./FormSections";
+import { useFormEffects } from "./useFormEffects";
 
 interface Props {
   page: CrudPage;
@@ -33,10 +34,12 @@ export function CrudFormPage({ page, id }: Props) {
   const [saving, setSaving] = useState(false);
 
   const initial = useMemo(
-    () => (editing ? (record ? recordValues(fields, record) : null) : defaultValues(fields, me)),
-    [editing, record, fields, me],
+    () => (editing ? (record ? { ...recordValues(fields, record), ...pickKeys(record, form.extraKeys) } : null) : defaultValues(fields, me)),
+    [editing, record, fields, me, form.extraKeys],
   );
   const values = edited ?? initial;
+  const update = useCallback((patch: (v: Row) => Row) => setEdited((cur) => patch(cur ?? initial ?? {})), [initial]);
+  useFormEffects(form.effects, values, update);
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -45,12 +48,27 @@ export function CrudFormPage({ page, id }: Props) {
     setErrors(problems);
     setFailure(null);
     if (Object.keys(problems).length) return;
+    const extraProblem = form.check?.(values);
+    if (extraProblem) {
+      setFailure(extraProblem);
+      return;
+    }
     setSaving(true);
     try {
       let body = toBody(fields, values, editing);
+      body = { ...body, ...pickKeys(values, form.extraKeys) };
       if (form.toBody) body = form.toBody(body);
-      if (editing) await api.put(`${resource}/${id}`, body);
-      else await api.post(resource, body);
+      const saved = editing
+        ? await (form.updateMethod === "PATCH" ? api.patch<Row> : api.put<Row>)(`${resource}/${id}`, body) : await api.post<Row>(resource, body);
+      const savedId = (saved?.id as number | undefined) ?? id;
+      for (const field of fields) {
+        const file = getPath(values, field.key);
+        if (field.type === "image" && field.uploadPath && file instanceof File && savedId !== undefined) {
+          const data = new FormData();
+          data.append("file", file);
+          await api.upload(`${resource}/${savedId}/${field.uploadPath}`, data, "PUT");
+        }
+      }
       router.push(page.route);
     } catch (err) {
       if (err instanceof ApiError) setErrors(err.fieldErrors());
@@ -60,6 +78,9 @@ export function CrudFormPage({ page, id }: Props) {
   };
 
   const title = editing ? (form.editTitle ?? form.title.replace(/Create|Add/, "Edit")) : form.title;
+  const Extra = form.extra;
+  const Aside = form.aside;
+  const extraProps = values ? { values, onChange: (v: Row) => setEdited(v), disabled: !canWrite, record, editing } : null;
 
   return (
     <PageFrame
@@ -70,19 +91,25 @@ export function CrudFormPage({ page, id }: Props) {
       {loadError && <Alert kind="danger">{loadError.message}</Alert>}
       {failure && <Alert kind="danger">{failure}</Alert>}
       {loading && <p className="spinner-note">Loading…</p>}
-      {values && (
+      {values && extraProps && (
         <form onSubmit={submit} noValidate>
-          <FormSections
-            sections={form.sections}
-            columns={form.columns}
-            layout={form.layout}
-            values={values}
-            record={record}
-            errors={errors}
-            editing={editing}
-            disabled={!canWrite}
-            onChange={setEdited}
-          />
+          <div style={Aside ? { display: "grid", gridTemplateColumns: "minmax(0, 1fr) 300px", gap: 28 } : undefined}>
+            <div>
+              <FormSections
+                sections={form.sections}
+                columns={form.columns}
+                layout={form.layout}
+                values={values}
+                record={record}
+                errors={errors}
+                editing={editing}
+                disabled={!canWrite}
+                onChange={setEdited}
+              />
+            </div>
+            {Aside && <Aside {...extraProps} />}
+          </div>
+          {Extra && <Extra {...extraProps} />}
           {canWrite && (
             <div className="form-actions">
               <button type="submit" className="btn btn-primary btn-sm" disabled={saving}>
@@ -94,4 +121,10 @@ export function CrudFormPage({ page, id }: Props) {
       )}
     </PageFrame>
   );
+}
+
+function pickKeys(source: Row, keys: string[] | undefined): Row {
+  const out: Row = {};
+  for (const k of keys ?? []) if (source[k] !== undefined) out[k] = source[k];
+  return out;
 }

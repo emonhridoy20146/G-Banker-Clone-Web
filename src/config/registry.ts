@@ -1,5 +1,7 @@
 import pagesCatalog from "../../docs/api-contract/catalog/pages.json";
+import { membersPages } from "./modules/members";
 import { officesPages } from "./modules/offices";
+import { openingPages } from "./modules/opening";
 import { processPages } from "./modules/process";
 import { setupPages } from "./modules/setup";
 import type { CrudPage, CustomPage, PageDef, ProcessPage } from "./types";
@@ -8,7 +10,7 @@ import type { CrudPage, CustomPage, PageDef, ProcessPage } from "./types";
  * Every built page of the application. To add a screen, add its definition to the module file
  * under `src/config/modules/` (or a component under `src/components/pages/`) and list the module here.
  */
-export const pages: PageDef[] = [...setupPages, ...officesPages, ...processPages];
+export const pages: PageDef[] = [...setupPages, ...officesPages, ...membersPages, ...openingPages, ...processPages];
 
 export interface CatalogEntry {
   key: string;

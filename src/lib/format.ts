@@ -53,3 +53,13 @@ export function todayIso(): string {
   const pad = (n: number) => String(n).padStart(2, "0");
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
+
+/** Whole years between a birth date and another date (default: today), as the "Age" box shows. */
+export function ageOn(birth: unknown, on?: unknown): string {
+  const b = parts(birth);
+  const d = parts(on) ?? parts(todayIso());
+  if (!b || !d) return "";
+  let years = d.y - b.y;
+  if (d.m < b.m || (d.m === b.m && d.d < b.d)) years--;
+  return years >= 0 ? String(years) : "";
+}

@@ -23,6 +23,7 @@ export const f = {
     options,
     ...extra,
   }),
+  radio: (key: string, label: string, options: (Option | string | number)[], extra: Extra = {}): FieldDef => ({ key, label, type: "radio", options, ...extra }),
   /** Type-ahead picker. */
   ac: (key: string, label: string, source: string, extra: Extra = {}): FieldDef => ({ key, label, type: "autocomplete", source, ...extra }),
 };

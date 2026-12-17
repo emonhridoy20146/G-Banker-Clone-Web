@@ -51,7 +51,7 @@ export function validate(fields: FieldDef[], values: Row, editing: boolean): Rec
 export function toBody(fields: FieldDef[], values: Row, editing: boolean): Row {
   let body: Row = {};
   for (const f of fields) {
-    if (f.transient || f.readOnly || !isVisible(f, values, editing)) continue;
+    if (f.transient || f.readOnly || f.compute || f.type === "image" || !isVisible(f, values, editing)) continue;
     const v = getPath(values, f.key);
     body = setPath(body, f.key, v === undefined || v === "" ? null : v);
   }

@@ -6,6 +6,7 @@ import { dependencyParam, staticOptions, toOption, useOptions, type Option } fro
 import { getPath, setPath, type Row } from "@/lib/util";
 import { Autocomplete } from "./Autocomplete";
 import { DateInput } from "./DateInput";
+import { ImageInput } from "./ImageInput";
 
 /** Applies one field change: sets the value, clears dependent selects, copies `fill` fields. */
 export function applyChange(fields: FieldDef[], values: Row, field: FieldDef, value: unknown, option?: Option | null): Row {
@@ -72,7 +73,7 @@ function SelectInput({ field, values, onChange, disabled, id }: InputProps) {
 
 export function FieldInput(props: InputProps) {
   const { field, values, record, onChange, disabled, id } = props;
-  const value = getPath(values, field.key);
+  const value = field.compute ? field.compute(values) : getPath(values, field.key);
   const text = value === null || value === undefined ? "" : String(value);
   const common = { id, disabled, placeholder: field.placeholder };
 
@@ -142,6 +143,17 @@ export function FieldInput(props: InputProps) {
           onChange={(e) => {
             if (/^-?\d*\.?\d*$/.test(e.target.value)) onChange(e.target.value);
           }}
+        />
+      );
+    case "image":
+      return (
+        <ImageInput
+          id={id}
+          disabled={disabled}
+          value={value instanceof File ? value : null}
+          currentUrl={field.previewKey ? (getPath(record ?? values, field.previewKey) as string | null) : null}
+          captureLabel={field.captureLabel}
+          onChange={onChange}
         />
       );
     case "time":

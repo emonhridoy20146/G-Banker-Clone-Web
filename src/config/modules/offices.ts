@@ -51,8 +51,8 @@ const samityForm = (admin: boolean): FormDef => ({
         f.text("code", "Samity Code", { readOnly: true, help: "Generated when the samity is saved." }),
         f.select("samityType", "Samity Type", "lookups/samity-type", { default: "female", emptyLabel: false }),
         f.text("name", "Samity Name", { required: true, span: 4 }),
-        f.select("collectionType", "Samity Collection Type", "lookups/collection-type", { default: "regular", emptyLabel: false, span: 8 }),
-        f.text("location", "Location"),
+        f.select("collectionType", "Samity Collection Type", "lookups/collection-type", { default: "R", emptyLabel: false, span: 8 }),
+        f.select("locationId", "Location", "working-area-logs"),
         admin
           ? f.select("employeeId", "Employee", "employees", { dependsOn: "officeId" })
           : f.select("employeeId", "Employee", "employees"),

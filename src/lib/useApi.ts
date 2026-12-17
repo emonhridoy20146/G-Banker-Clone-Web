@@ -21,10 +21,10 @@ export interface ApiResult<T> {
  * Loads `GET path?params` and reloads when either changes. Pass `null` to skip.
  * The previous body stays available while the next one loads, so grids do not flicker.
  */
-export function useApi<T>(path: string | null, params?: Params): ApiResult<T> {
+export function useApi<T>(path: string | null, params?: Params, reloadKey: number = 0): ApiResult<T> {
   const [nonce, setNonce] = useState(0);
   const paramsKey = JSON.stringify(params ?? {});
-  const key = path === null ? "" : `${path}|${paramsKey}|${nonce}`;
+  const key = path === null ? "" : `${path}|${paramsKey}|${nonce}|${reloadKey}`;
   const [state, setState] = useState<State<T>>({ key: "" });
 
   useEffect(() => {
@@ -54,7 +54,7 @@ export function useApi<T>(path: string | null, params?: Params): ApiResult<T> {
 }
 
 /** Same as `useApi` but unwraps `body.data`. */
-export function useData<T>(path: string | null, params?: Params): Omit<ApiResult<T>, "body"> & { data: T | undefined } {
-  const { body, ...rest } = useApi<{ data: T }>(path, params);
+export function useData<T>(path: string | null, params?: Params, reloadKey = 0): Omit<ApiResult<T>, "body"> & { data: T | undefined } {
+  const { body, ...rest } = useApi<{ data: T }>(path, params, reloadKey);
   return { data: body?.data, ...rest };
 }

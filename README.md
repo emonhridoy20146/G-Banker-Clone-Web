@@ -150,14 +150,15 @@ against the mock API; it still needs a pass against the real API once the backen
 - [x] Offices, Samitys, Samitys(Branch), Employees, Working Log Info
 
 ### Members
-- [ ] Member Groups, Member PassBook Stock, Member Categories, MemberPassbook, MemberPassbookAdmin
-- [ ] Members: list, create/edit with photo and thumb upload / camera capture
-- [ ] Member Approvals, Member Details (five panels), Only Members Info
+- [x] Member Groups, Member PassBook Stock, Member Categories, MemberPassbook, MemberPassbookAdmin
+- [x] Members: list, create/edit with photo and thumb upload / camera capture (100 KB limit)
+- [x] Member Approvals (editable fees), Member Details (five "New" panels), Only Members Info
+- [ ] Member Details: the four legacy panels (Family/Home/Land/Asset Information), kept collapsed in the reference
 
 ### Opening Entries
-- [ ] Savings Account Opening (with nominees), Savings Installment Update
-- [ ] CUM Mis, CUM Ais
-- [ ] MRA Entry: Welfare Activities, Remittance Activities, Training Summary, MFI Info
+- [x] Savings Account Opening (with nominee rows, allocation must total 100 %, PostToLedger), Savings Installment Update
+- [x] CUM Mis, CUM Ais
+- [x] MRA Entry: Welfare Activities, Remittance Activities, Training Summary, MFI Info
 
 ### Transactions
 - [ ] Disbursements: Loan Proposal, Loan Approvals Elegible, Loan Disbursements, Partial Disbursements
@@ -205,7 +206,11 @@ Decided without asking so work was not blocked; all are easy to change.
 | Token storage | `localStorage` (API and web are on different origins). Can move to http-only cookies if both are served from one domain |
 | Grid row keys | Related rows are read from embedded objects (`office.code`, `center.name`, `member.code`) as the contract's §1.2 describes |
 
-Questions for the API contract (raised with the backend work):
+Agreed with the backend work (beyond the written contract):
 
-* `GET /auth/offices` (the offices mapped to the signed-in user) is needed for the "Select Office" menu item
-  when the page is opened later than login; the contract only returns `offices[]` from `POST /auth/login`.
+* `GET /auth/offices` returns the offices mapped to the signed-in user (used by Select Office).
+* Request and response keys are the jsonKeys of `02-page-inventory.md`; related rows are embedded as
+  `{ id, code, name }` objects named after the id key (`centerId` → `center`).
+* Member addresses are nested objects `presentAddress` / `permanentAddress`; images go to
+  `PUT /members/{id}/photo|thumb|signature` and come back as `photoUrl`, `thumbUrl`, `signatureUrl`.
+* Lookup types use hyphens (`ident-type`, `marital-status`, `collection-type` with codes `R`/`S` …).
