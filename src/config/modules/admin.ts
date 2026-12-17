@@ -145,7 +145,7 @@ const securityPages: PageDef[] = [
       title: "Login User List",
       addLabel: "Add New Login",
       filters: [f.select("userId", "User Name", "users", { emptyLabel: "Please Select" })],
-      columns: [c("userName", "User Name"), c("fullName", "Full Name"), c("email", "Email"), c("role.name", "Role Name")],
+      columns: [c("username", "User Name"), c("fullName", "Full Name"), c("email", "Email"), c("role.name", "Role Name")],
     },
     form: {
       title: "Login User Create",
@@ -154,8 +154,8 @@ const securityPages: PageDef[] = [
       sections: [
         {
           fields: [
-            f.ac("employeeId", "Employee", "employees", { placeholder: "Type employee code or name", fill: { userName: "code", fullName: "name" }, lockedOnEdit: true }),
-            f.text("userName", "User Name", { required: true, lockedOnEdit: true, help: "Filled from the employee code." }),
+            f.ac("employeeId", "Employee", "employees", { placeholder: "Type employee code or name", fill: { username: "code", fullName: "name" }, lockedOnEdit: true }),
+            f.text("username", "User Name", { required: true, lockedOnEdit: true, help: "Filled from the employee code." }),
             f.text("fullName", "Full Name", { required: true }),
             { key: "email", label: "Email", type: "email" },
             f.select("roleId", "Role", "roles", { required: true }),

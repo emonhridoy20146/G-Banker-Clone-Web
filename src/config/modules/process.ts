@@ -28,7 +28,7 @@ export const processPages: PageDef[] = [
     route: "/process/month-closing",
     slug: "month-closing",
     title: "Monthly Process",
-    fields: [processDate],
+    fields: [processDate, f.bool("force", "Close even if the last closed day is not near month end")],
     confirm: "Run the monthly process for this date?",
   },
   {

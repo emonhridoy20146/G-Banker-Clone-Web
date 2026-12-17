@@ -26,6 +26,22 @@ npm run dev                     # http://localhost:3000
 | `NEXT_PUBLIC_API_URL` | `http://localhost:4000` | Base URL of the API, without `/api/v1` |
 | `NEXT_PUBLIC_APP_NAME` | `MicroFin Banker` | Name shown on the login page and in the browser tab |
 
+### With the real backend
+
+Run the API from the `G-Banker-Clone-API` repository (its README has the details):
+
+```bash
+cp .env.example .env            # set DATABASE_URL and SEED_ADMIN_PASSWORD
+npm install
+npm run db:migrate
+npm run db:seed -- --demo       # demo offices, products, a samity, chart of accounts
+npm run dev                     # http://localhost:4000
+```
+
+Then start this app with `npm run dev` and sign in as `admin` with the password you set in
+`SEED_ADMIN_PASSWORD`. Choose office `0001 - Main Branch`, run **Process › Start Work Process** to open the day,
+and the transaction screens are ready.
+
 ### Without the backend: mock API
 
 ```bash
@@ -137,7 +153,10 @@ against the mock API; it still needs a pass against the real API once the backen
 - [x] Process page engine
 - [x] Mock API for development
 - [x] Unit tests for the engines and helpers (`tests/`)
-- [ ] End-to-end tests against the real backend once it runs with seed data
+- [x] Checked against the real backend with demo seed data: all 156 screens load with no failed calls; day start,
+      member create and approval, savings opening, loan proposal / approval / disbursement, loan and savings sheets,
+      voucher entry and the day-end chain work through the UI; all 165 report pages run
+- [ ] Automated end-to-end tests (Playwright) against a seeded backend in CI
 - [ ] Catalog-only pages without a screenshot or contract: Present Loan/Savings Details, Loan Collections SMS,
       Daily Loan/Saving Collections, Saving Summary Correction List, Grid View (they show "not built yet")
 
@@ -230,5 +249,9 @@ Agreed with the backend work (beyond the written contract):
   `{ accountNo }`; collection sheets take `append=true`; special loan rebates post `kind: "rebate"`.
 * Audit Log rows keep the changed values in `before` / `after` (`before.memberCode`, `after.debit` …); the
   inner key names on the five log screens are the frontend's guess and are listed in `src/config/modules/admin.ts`.
+* Open points sent to the backend: seed upazilas (required on the member form), member approval fees from the
+  member category, `fine` / `installmentNo` / `dueLoan` / `dueSc` on `members/{id}/summary` loans, and whether
+  Today's Collections should include sheet entries. Collection sheet rows may be flat (`memberCode`) or embedded
+  (`member.code`); both are read.
 * Help links live in the `help.links` setting: `{ manual, reportToolsManual, reportTools, memberPortal, mobileApp }`.
 * Lookup types use hyphens (`ident-type`, `marital-status`, `collection-type` with codes `R`/`S` …).

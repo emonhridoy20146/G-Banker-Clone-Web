@@ -261,6 +261,12 @@ export function CollectionSheet({ config }: { config: SheetConfig }) {
 
 const half = (v: unknown) => String(Math.round(toNumber(v) / 2));
 
+/** Sheet rows may embed `member` / `product` objects or carry flat `memberCode` / `productCode` keys. */
+const either = (key: string, label: string, flatKey: string) =>
+  c(key, label, "text", { render: (r: Row) => String(getPath(r, key) ?? r[flatKey] ?? "") });
+const memberCols = [either("member.code", "Member Code", "memberCode"), either("member.name", "Member Name", "memberName"), either("product.code", "Product", "productCode")];
+const installmentOf = (r: Row) => r.savingsInstallment ?? r.installment;
+
 export const loanSheet: SheetConfig = {
   route: "/transactions/loan-collections",
   title: "Loan Collection",
@@ -269,14 +275,12 @@ export const loanSheet: SheetConfig = {
   idKey: "loanId",
   sortable: true,
   columns: [
-    c("member.code", "Member Code"),
-    c("member.name", "Member Name"),
-    c("product.code", "Product"),
+    ...memberCols,
     c("loanTerm", "Loan Term"),
     c("installmentNo", "Installment No"),
     c("dueLoan", "Loan Due", "money"),
     c("dueSc", "SC Due", "money"),
-    c("recoverable", "Recoverable", "money", { render: (r) => formatMoney(toNumber(r.dueLoan) + toNumber(r.dueSc)) }),
+    c("recoverable", "Recoverable", "money", { render: (r) => formatMoney(r.recoverable ?? toNumber(r.dueLoan) + toNumber(r.dueSc)) }),
   ],
   inputs: [
     { key: "loanPaid", label: "Loan Paid" },
@@ -294,17 +298,15 @@ export const savingsSheet: SheetConfig = {
   query: { scheme: "general" },
   idKey: "savingsAccountId",
   columns: [
-    c("member.code", "Member Code"),
-    c("member.name", "Member Name"),
-    c("product.code", "Product"),
+    ...memberCols,
     c("accountNo", "No of Account"),
-    c("savingsInstallment", "Installment", "money"),
+    c("savingsInstallment", "Installment", "money", { render: (r) => formatMoney(installmentOf(r)) }),
   ],
   inputs: [
     { key: "deposit", label: "Deposit" },
     { key: "withdrawal", label: "Withdrawal" },
   ],
-  half: (r) => ({ deposit: half(r.savingsInstallment), withdrawal: "0" }),
+  half: (r) => ({ deposit: half(installmentOf(r)), withdrawal: "0" }),
   reportButton: { label: "Collection Info", report: "daily-saving-collection" },
 };
 
@@ -325,9 +327,7 @@ export const savingsInterestSheet: SheetConfig = {
   idKey: "savingsAccountId",
   append: true,
   columns: [
-    c("member.code", "Member Code"),
-    c("member.name", "Member Name"),
-    c("product.code", "Product"),
+    ...memberCols,
     c("accountNo", "No of Account"),
   ],
   inputs: [{ key: "monthlyInterest", label: "Monthly Interest" }],

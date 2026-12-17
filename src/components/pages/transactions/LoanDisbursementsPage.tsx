@@ -8,7 +8,7 @@ import { Modal } from "@/components/ui/Modal";
 import { Alert, PageFrame } from "@/components/ui/PageFrame";
 import { c, f, isBank, TRANS_TYPES } from "@/config/helpers";
 import type { ColumnDef, FieldDef } from "@/config/types";
-import { api, errorMessage } from "@/lib/api";
+import { api, ApiError, errorMessage } from "@/lib/api";
 import { useCanWrite, useSession } from "@/lib/auth";
 import { formatMoney } from "@/lib/format";
 import { toNumber, type Row } from "@/lib/util";
@@ -20,7 +20,7 @@ const disburseFields: FieldDef[] = [
   f.select("bankAccountId", "Bank Name", "acc-charts?isBank=true", { enabledWhen: isBank }),
   f.text("chequeNo", "Cheque No", { enabledWhen: isBank }),
   f.date("chequeIssueDate", "Cheque Issue", { enabledWhen: isBank }),
-  f.date("installmentStartDate", "Ins.StartDate"),
+  f.date("installmentStartDate", "Ins.StartDate", { required: true }),
   f.money("insuranceAmount", "Insurance Amount"),
 ];
 
@@ -61,6 +61,7 @@ export function LoanDisbursementsPage() {
       setDisbursing(null);
       setReloadKey((k) => k + 1);
     } catch (e) {
+      if (e instanceof ApiError) setErrors(e.fieldErrors());
       setMessage({ kind: "danger", text: errorMessage(e) });
     } finally {
       setBusy(false);

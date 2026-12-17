@@ -9,8 +9,14 @@ function Footer() {
   const { me } = useSession();
   return (
     <footer className="footer">
-      Copyright © <span style={{ color: "var(--link)" }}>{me.organization.copyright || me.organization.name}</span>{" "}
-      {new Date().getFullYear()}
+      {me.organization.copyright ? (
+        // The organisation's own line already reads "Copyright © … 2026".
+        <span>{me.organization.copyright}</span>
+      ) : (
+        <>
+          Copyright © <span style={{ color: "var(--link)" }}>{me.organization.name}</span> {new Date().getFullYear()}
+        </>
+      )}
     </footer>
   );
 }
