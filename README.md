@@ -1,13 +1,211 @@
 # MicroFin Banker — Web
 
-Next.js + TypeScript frontend of **MicroFin Banker** (placeholder product name). The backend is a separate
-project: `g-banker-clone-api`.
+Next.js + TypeScript frontend of **MicroFin Banker** (placeholder product name), a micro-finance management
+system for NGOs / MFIs: branches, samities, members, loans, savings, accounts, day/month/year processing and
+reports. This is a standalone project. The backend is a separate project, `g-banker-clone-api`
+(Node.js + PostgreSQL); the two share only the REST contract in [docs/api-contract/](docs/api-contract/README.md).
 
-The project has not been scaffolded yet. The design it will be built from is in
-[docs/api-contract/](docs/api-contract/README.md): page inventory (every screen and field) and the API contract.
+Screens, fields, labels and workflow follow the reference screenshots. The product name, logo and branding are
+our own and come from the API (`GET /auth/me → organization`).
+
+## Requirements
+
+* Node.js 20.9 or newer (developed on Node 22)
+* The API running somewhere, or the bundled mock API for a first look
+
+## Getting started
+
+```bash
+npm install
+cp .env.example .env.local      # set NEXT_PUBLIC_API_URL to the API's address
+npm run dev                     # http://localhost:3000
+```
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `NEXT_PUBLIC_API_URL` | `http://localhost:4000` | Base URL of the API, without `/api/v1` |
+| `NEXT_PUBLIC_APP_NAME` | `MicroFin Banker` | Name shown on the login page and in the browser tab |
+
+### Without the backend: mock API
+
+```bash
+npm run mock                    # terminal 1: demo API on http://localhost:4000
+npm run dev                     # terminal 2
+```
+
+Sign in with user name `0001`, password `demo1234`. The mock (`mock/server.mjs`) keeps a little demo data in
+memory, treats every resource as a generic list and forgets everything on restart. It exists only so the screens
+can be opened and reviewed before the real API is ready; it has no business rules.
+
+### Scripts
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Development server |
+| `npm run build` / `npm start` | Production build / serve it |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript check |
+| `npm run mock` | Mock API (see above) |
+
+### Deployment
+
+Any Node host or Vercel: set `NEXT_PUBLIC_API_URL` at **build** time (it is compiled into the browser bundle),
+run `npm run build`, then `npm start`. The API must allow this site's origin in its CORS settings.
+
+## How the project is organised
+
+```
+docs/api-contract/        Copy of the analysis and the API contract (source of truth: the API project)
+mock/server.mjs           Mock API for development
+src/app/                  Next.js routes
+  login/, select-office/, error/
+  (app)/layout.tsx        Signed-in shell: top bar, left menu, footer
+  (app)/page.tsx          Home (dashboard)
+  (app)/[...path]/        Every other page, resolved from the page registry
+src/config/
+  types.ts                Page, field and column definition types
+  helpers.ts              Short builders (f.text, f.select, c, officeField …)
+  registry.ts             List of all pages + URL → page resolution
+  modules/*.ts            One file per menu: the screens of that module as data
+src/components/
+  shell/                  TopBar, Sidebar, AppShell
+  ui/                     DataGrid + Pager, Field inputs, Autocomplete, DateInput, Modal, PageFrame
+  crud/                   Generic list page and create/edit form driven by a page definition
+  report/                 Report parameter form + printable report view
+  process/                Process page (Process button + result)
+  dashboard/              Home dashboard and charts
+  pages/                  Hand-written screens that do not fit the generic list/form
+src/lib/                  api client, session/auth, formatting, option loading, data hooks
+```
+
+### The idea: screens are data
+
+Most screens of the reference are one of four kinds, so they are described once as data and rendered by a
+generic component:
+
+| Kind | Definition | Rendered by |
+|---|---|---|
+| List + create/edit form | `kind: "crud"` in `src/config/modules/*.ts` | `CrudListPage`, `CrudFormPage` |
+| Process page | `kind: "process"` | `ProcessPage` |
+| Report | Report definition from `GET /reports` (fallback: `docs/api-contract/catalog/reports.json`) | `ReportPage` |
+| Anything else | `kind: "custom"` with a component from `src/components/pages/` | that component |
+
+Adding a list/form screen is a definition like this (labels exactly as in the reference, keys from the contract):
+
+```ts
+{
+  kind: "crud",
+  route: "/setup/investors",          // list; the form is /setup/investors/new and /{id}/edit
+  api: "investors",                   // REST resource under /api/v1
+  crumbs: ["Investor", "Index"],
+  list: { title: "Investor List", columns: [c("code", "Investor Code"), c("name", "Investor Name")] },
+  form: { title: "Investor Create", sections: [{ fields: [f.text("code", "Investor Code", { required: true }), f.text("name", "Investor")] }] },
+}
+```
+
+A route that is in the menu catalog but has no definition yet shows a "This page is not built yet" notice
+instead of a 404, so the whole menu can be clicked through at any time.
+
+### Conventions
+
+* **Session**: access and refresh tokens are kept in `localStorage`; an expired access token is refreshed once
+  and the request retried; a lost session returns to `/login`.
+* **Menu and permissions**: the left menu is `GET /auth/menu`. A page granted `readonly` hides Add New, Edit,
+  Delete and Save.
+* **Business date**: transaction screens never send a date; date fields default to the office's transaction
+  date from `GET /auth/me`. Dates are shown as `17-Dec-2026`.
+* **Selects** load from the contract's lookup paths (`offices`, `lookups/gender`, `centers?officeId=`);
+  dependent selects (Office → Samity, Country → Division → District …) clear and reload when the parent changes.
+* **Money** is kept as strings end to end and only converted for display and totals.
+* **Styling**: one hand-written stylesheet (`src/app/globals.css`) that reproduces the reference's look. No UI
+  library, no chart library (the dashboard charts are small SVG components), so there is nothing to keep upgraded.
 
 ## Progress
 
-- [x] Page inventory and API contract available in `docs/api-contract/`
-- [ ] Project setup (Next.js, TypeScript)
-- [ ] Screens (see the page inventory)
+Legend: `[x]` built, `[ ]` to do. "Built" means the screen is implemented against the contract and checked
+against the mock API; it still needs a pass against the real API once the backend is up.
+
+### Foundation
+- [x] Project setup: Next.js 16, TypeScript, ESLint, env config
+- [x] API client: tokens, refresh, errors, uploads, downloads
+- [x] Login, Select Office, error page
+- [x] Shell: top bar with office / transaction date dropdown, accordion menu from the API, breadcrumb, footer
+- [x] Generic list page: Filter By row, typed filters, sortable grid, pager, Edit / Delete, report buttons
+- [x] Generic create/edit form: sections, dependent selects, autocomplete, date picker, validation, server field errors
+- [x] Report engine: parameter form for all 177 catalog reports, View / Export / variants, printable view, Print and PDF
+- [x] Process page engine
+- [x] Mock API for development
+- [ ] Automated tests (unit tests for the engines, a few end-to-end flows)
+
+### Home
+- [x] Dashboard: four status cards, year-wise bar chart, ratio pie chart, two classification tables
+
+### Setup
+- [x] Products, Investors, Purposes, Holiday(All Branch)
+- [x] Designation, Approve Ceilling, Product Mapping (catalog-only pages, plain list + form)
+- [ ] Account Mapping (two-list assign screen)
+- [ ] Application Settings, Schedulers, FamilyGrace, Time Setup, Holidays per branch
+
+### Offices
+- [x] Offices, Samitys, Samitys(Branch), Employees, Working Log Info
+
+### Members
+- [ ] Member Groups, Member PassBook Stock, Member Categories, MemberPassbook, MemberPassbookAdmin
+- [ ] Members: list, create/edit with photo and thumb upload / camera capture
+- [ ] Member Approvals, Member Details (five panels), Only Members Info
+
+### Opening Entries
+- [ ] Savings Account Opening (with nominees), Savings Installment Update
+- [ ] CUM Mis, CUM Ais
+- [ ] MRA Entry: Welfare Activities, Remittance Activities, Training Summary, MFI Info
+
+### Transactions
+- [ ] Disbursements: Loan Proposal, Loan Approvals Elegible, Loan Disbursements, Partial Disbursements
+- [ ] Collections: Loan Collections, Loan And Saving Collections, Special Loan Collections, Special Loan
+      Collections(Rebate), Savings Collections, Monthly Savings Collections, Special Savings Collections,
+      Miscellaneous Entry
+- [ ] Corrections & Others: all 15 screens
+
+### Transfers
+- [ ] Member Transfer, Employee Transfer, Disbursement Transfer, MemberCategory Transfer
+
+### Reports
+- [x] All report pages open with their parameter form (Ledger, General, Daily, Weekly, Monthly, MIS(Con), MRA, PKSF)
+- [ ] Review each report's printed layout as the backend implements it
+
+### Accounts
+- [ ] Chart Of Accounts, Voucher Entries, Reconcile Entries, Budget, BatchPosting, Note Entries,
+      Budget Particular, Target Achievement
+- [x] Account Reports: all 24 parameter forms (through the report engine)
+
+### Process
+- [x] Post To Ledger, Start Work Process, Add Half Yearly Saving Interest, Voucher Collections, Complete Work
+      Process, LLP Voucher Process (with Preview), Monthly Process, Year Closing, Half Yearly Saving Interest,
+      Pre Year Closing
+- [ ] Manage Day Initial
+
+### Security
+- [ ] Organization Wise Page Permission, Security Permission, User List, Employee Office Mapping,
+      Change Password, Audit Trail, SMS Config, SMS Loig, PNM Loig
+
+### Help, Audit Log, SMS
+- [ ] Help pages (manual and download links)
+- [ ] Audit Log: five correction logs
+- [ ] Send SMS, Send SMS(Bulk), SMS Report, Sent Log SMS Summary
+
+## Decisions and open points
+
+Decided without asking so work was not blocked; all are easy to change.
+
+| Topic | Decision |
+|---|---|
+| Product name and logo | Placeholder "MicroFin Banker" with a letter mark until the organisation uploads a logo |
+| Routing | One catch-all route plus a page registry instead of one folder per page: about 300 pages share four layouts |
+| UI library | None; hand-written CSS that matches the reference |
+| Token storage | `localStorage` (API and web are on different origins). Can move to http-only cookies if both are served from one domain |
+| Grid row keys | Related rows are read from embedded objects (`office.code`, `center.name`, `member.code`) as the contract's §1.2 describes |
+
+Questions for the API contract (raised with the backend work):
+
+* `GET /auth/offices` (the offices mapped to the signed-in user) is needed for the "Select Office" menu item
+  when the page is opened later than login; the contract only returns `offices[]` from `POST /auth/login`.
