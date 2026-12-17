@@ -2,8 +2,8 @@
 
 The contract the Web project builds against. Field names of every request/response body are the `jsonKey`s
 listed per screen in [02-page-inventory.md](02-page-inventory.md) (camelCase of the columns in
-[03-data-model.md](03-data-model.md)). When the backend is running, the same contract is served as OpenAPI at
-`GET /api/v1/openapi.json` (generated from the Zod schemas, so it cannot drift from the code).
+[03-data-model.md](03-data-model.md)). An OpenAPI file generated from the Zod schemas is planned (see the
+README backlog); until then this document and the Zod schemas in `src/modules` are the reference.
 
 ## 1. Conventions
 
@@ -53,8 +53,9 @@ Related rows are embedded as small objects where the grids need them, e.g. a mem
 | 403 | `FORBIDDEN` | No permission for the page, read-only level on a write, or office not mapped to the user. |
 | 404 | `NOT_FOUND` | Row does not exist in this organisation/office. |
 | 409 | `CONFLICT` / `DUPLICATE` / `IN_USE` | Unique code exists; row is referenced and cannot be deleted. |
-| 422 | `BUSINESS_RULE` | A rule failed; `message` is user-readable. Sub-codes in `details[0].rule`: `DAY_NOT_OPEN`, `DAY_ALREADY_OPEN`, `HOLIDAY`, `PREVIOUS_DAY_OPEN`, `LEDGER_NOT_POSTED`, `VOUCHERS_NOT_GENERATED`, `PERIOD_CLOSED`, `LIMIT_EXCEEDED`, `OPEN_LOAN_EXISTS`, `INSUFFICIENT_BALANCE`, `VOUCHER_NOT_BALANCED`, `ALREADY_POSTED`, `APPROVAL_CEILING`, `NOMINEE_ALLOCATION`. |
+| 422 | `BUSINESS_RULE` | A rule failed; `message` is user-readable. Sub-codes in `details[0].rule`: `DAY_NOT_OPEN`, `DAY_ALREADY_OPEN`, `HOLIDAY`, `PREVIOUS_DAY_OPEN`, `LEDGER_NOT_POSTED`, `VOUCHERS_NOT_GENERATED`, `PERIOD_CLOSED`, `LIMIT_EXCEEDED`, `OPEN_LOAN_EXISTS`, `INSUFFICIENT_BALANCE`, `VOUCHER_NOT_BALANCED`, `ALREADY_POSTED`, `APPROVAL_CEILING`, `NOMINEE_ALLOCATION`, `INVALID_STATE`, `MAPPING_MISSING`. |
 | 429 | `RATE_LIMITED` | Too many login attempts. |
+| 501 | `NOT_IMPLEMENTED` | A catalogued report that is not built yet. |
 | 500 | `INTERNAL` | Unexpected; the UI shows the reference's "Something went wrong!" page. |
 
 ## 2. Auth and session
@@ -63,6 +64,7 @@ Related rows are embedded as small objects where the grids need them, e.g. a mem
 |---|---|
 | `POST /auth/login` | `{ username, password, officeId? }` → `{ data: { accessToken, refreshToken, expiresIn, user, offices[], needsOfficeSelection } }`. With several mapped offices and no `officeId`, `needsOfficeSelection` is `true` and the token only allows `POST /auth/select-office`. |
 | `POST /auth/select-office` | `{ officeId }` → new token pair bound to that office. |
+| `GET /auth/offices` | → `{ data: [ { id, code, name, level } ] }` — offices the user may select (works with a selection-only token). |
 | `POST /auth/refresh` | `{ refreshToken }` → new token pair (rotation; the old refresh token is revoked). |
 | `POST /auth/logout` | `{ refreshToken }` → `204`. |
 | `GET /auth/me` | → `{ data: { user: { id, username, fullName, email, role: { id, name } }, organization: { id, name, appTitle, logoUrl, copyright }, office: { id, code, name, level }, businessDay: { transactionDate, weekday, lastDayEnd, status } } }` — everything the top bar shows. `businessDay.status` is `open`, `closed` or `not_started`. |
@@ -89,7 +91,7 @@ delete, and so on. The **page key** column is the permission that guards the res
 | `designations` | CRUD | `setup.designation` | |
 | `approval-ceilings` | CRUD | `setup.approve-ceilling` | |
 | `product-account-map` | CRUD | `setup.product-mapping` | |
-| `settings` | `GET settings`, `PUT settings/{key}` | `setup.application-settings` | |
+| `settings` | `GET settings` → `{ data: [ { key, value, description } ] }`, `PUT settings/{key}` `{ value }` → `{ data: { key, value } }` | `setup.application-settings` | Keys: `holiday.weekly` (day numbers, 0 = Sunday, seed `[5]`), `loan.allow_dual`, `help.links` (`manual`, `reportTools`, `reportToolsManual`, `memberPortal`, `mobileApp`). |
 
 ### 3.2 Offices
 
@@ -133,7 +135,7 @@ transaction date; the client never sends the date.
 
 | Resource | Endpoints | Page key (`transactions.` prefix) | Notes |
 |---|---|---|---|
-| `loans` | CRUD | `disbursements.loan-proposal` | Create = proposal (`status: proposed`). `GET loans/quote?productId=&amount=` → `{ loanInstallment, scInstallment, duration, scRate, scTotal, loanTerm }` for the read-only boxes. Edit/delete only while `proposed`. |
+| `loans` | CRUD | `disbursements.loan-proposal` | Create = proposal (`status: proposed`). `GET loans/quote?productId=&amount=` → `{ loanInstallment, scInstallment, duration, scRate, scTotal, loanTerm }` for the read-only boxes (`POST loans/calculate` takes the same fields in the body). Edit/delete only while `proposed`. `GET loans/{id}/transactions`. `status` filter accepts a comma list. |
 | `loans/{id}/approve`, `loans/{id}/reject` | `POST { approvedAmount? }` | `disbursements.loan-approvals-elegible` | |
 | `loans/{id}/disburse` | `POST { transType, bankAccountId?, chequeNo?, chequeIssueDate?, installmentStartDate?, insuranceAmount? }` | `disbursements.loan-disbursements` | builds the schedule. `GET loans/{id}/schedule`. |
 | `loans/{id}/partial-disburse` | `POST { amount, … }` | `disbursements.partial-disbursements` | |
@@ -148,7 +150,7 @@ transaction date; the client never sends the date.
 | `corrections/disbursements` | `GET`, `POST { from: { loanId, errorDate }, to: { memberId, productId } }` | `…disburse-corrections` | |
 | `corrections/savings-accounts` | `GET`, `POST { from: { savingsAccountId }, to: { memberId, productId } }` | `…savingsummarycorrection` | |
 | `corrections/account-codes` | `GET ?date=&q=`, `PUT {voucherLineId} { accountId, debit, credit, narration }`, `POST` (mode add) | `…accounting-correction`, `…accounting-correction-code-add` | |
-| `write-offs` | LCD; `GET ?stage=eligible`; `POST write-offs/{loanId}/final` | `…writeoff-declaration`, `…writeoff-declaration-new` | |
+| `write-offs` | LCD; `GET ?stage=eligible`; `POST write-offs/{loanId}/final`; `GET`/`POST write-offs/{loanId}/recoveries` (body `{amount, transType, bankAccountId?, chequeNo?, remarks?}`; rule `LIMIT_EXCEEDED` above the written-off balance); `DELETE write-offs/recoveries/{trxId}` (same open day only) | `…writeoff-declaration`, `…writeoff-declaration-new` | |
 | `account-closes` | LC | `…close-accounts` | |
 | `immature-lts` | `GET ?savingsAccountId=`, `POST immature-lts/calc`, `POST` | `…immature-lts` | |
 | `expire-infos` | CRUD | `…expire-info` | |
@@ -158,7 +160,7 @@ transaction date; the client never sends the date.
 
 | Resource | Endpoints | Page key |
 |---|---|---|
-| `member-transfers` | `GET ?centerId=&groupId=&q=` (candidates), `POST { rows: [{ memberId, newOfficeId, newCenterId, newGroupId }] }` | `transfers.member-transfer` |
+| `member-transfers` | `GET ?centerId=&groupId=&q=` (candidates), `GET member-transfers/history`, `POST { rows: [{ memberId, newOfficeId, newCenterId, newGroupId }] }` | `transfers.member-transfer` |
 | `employee-transfers` | `GET ?employeeId=`, `POST { employeeId, newOfficeId, releaseDate, joiningDate }` | `transfers.employee-transfer` |
 | `disbursement-transfers` | `POST { loanId, trProductId, purposeId, duration, disburseDate, loanInstallment, installmentStartDate, interestInstallment }` | `transfers.disbursement-transfer` |
 | `category-transfers` | LC | `transfers.membercategory-transfer` |
@@ -168,8 +170,8 @@ transaction date; the client never sends the date.
 | Resource | Endpoints | Page key (`accounts.account-entries.` prefix) | Notes |
 |---|---|---|---|
 | `acc-charts` | CRUD | `chart-of-accounts` | `GET acc-charts/tree`; `GET acc-charts/search?q=&transactionOnly=true&officeId=` for autocompletes. |
-| `vouchers` | CRUD | `voucher-entries` | body `{ transactionType, bankAccountId?, description, reference?, lines: [{ accountId, debit, credit, narration? }] }`. Auto and posted vouchers are read-only. |
-| `vouchers/reconcile` | `GET` (filters `dateFrom`, `dateTo`, `zoneId`, `purpose`, `voucherType`), `POST vouchers/reconcile/send { voucherIds[] }`, `POST vouchers/{id}/receive` | `reconcile-entries` | |
+| `vouchers` | CRUD | `voucher-entries` | body `{ transactionType, bankAccountId?, description, reference?, lines: [{ accountId, debit, credit, narration? }] }`. Auto and posted vouchers are read-only. List rows add `transactionType` (`cash`, `bank`, `journal`), `debit`, `credit`, `office`. |
+| `vouchers/reconcile` | `GET` (filters `dateFrom`, `dateTo`, `zoneId`, `purpose`, `voucherType`), `POST vouchers/reconcile/send { voucherIds[] }`, `POST vouchers/{id}/receive` | `reconcile-entries` | Rows add `receivedAt` (null until received) and `reconcileOffice`. |
 | `budgets`, `budget-particulars`, `target-achievements`, `acc-notes` | CRUD | `budget`, `budget-particular`, `target-achievement`, `note-entries` | |
 | `batch-postings` | `GET ?batchFileDate=&batchFileNo=`, `PUT` (bulk upsert `{ rows[] }`), `DELETE {id}`, `GET batch-postings/files` | `batchposting` | |
 
@@ -181,7 +183,7 @@ transaction date; the client never sends the date.
 | `security/org-pages` | `GET` → `{ data: { pageKeys[] } }`, `PUT { pageKeys[] }` | same |
 | `roles` | CRUD | `security.security-permission` |
 | `security/roles/{id}/permissions` | `GET` → `{ data: [{ pageKey, name, menu, depth, selected, level }] }`, `PUT { permissions: [{ pageKey, level }] }` | same |
-| `users` | CRUD (`password` write-only; `POST users/{id}/reset-password`) | `security.user-list` |
+| `users` | CRUD (`password` write-only; `username` or `userName` accepted; `POST users/{id}/reset-password`) | `security.user-list` |
 | `security/employee-office-map` | `GET ?employeeCode=&areaId=` → `{ data: { employee, offices: [{ id, code, name, assigned }] } }`, `PUT { employeeCode, officeIds[] }` | `security.employee-office-mapping` |
 | `audit-trail` | L (filters `dateFrom`, `dateTo`, `action`, `userId`) | `security.audit-trail` |
 | `audit-logs/{accounts|members|disbursements|loan-installments|savings-installments}` | L (filters `dateFrom`, `dateTo`, `userId`, `officeId`) | `audit-log.*` |
@@ -230,7 +232,7 @@ signature 100 KB, jpeg or png; logo 500 KB. Storage driver is chosen by `STORAGE
 
 ## 7. Menu and permission catalog
 
-The catalog is the file [`catalog/pages.json`](catalog/pages.json) (311 entries): every menu, page and
+The catalog is the file [`catalog/pages.json`](../catalog/pages.json) (311 entries): every menu, page and
 report with `key`, `name` (exact reference label), `menu`, `parentKey`, `depth`, `route`, `sortOrder`,
 `inSidebar` and, for reports, `reportSlug`.
 
@@ -267,16 +269,16 @@ or `422 BUSINESS_RULE`.
 | `post-to-ledger` | `{}` | Posts the day's vouchers to `acc_ledger_balances`. |
 | `day-end` | `{}` | Closes the day (requires the two steps above). |
 | `day-initials` | `GET /process/day-initials?businessDate=` → offices with that day started; `DELETE /process/day-initials/{businessDayId}` undoes a day start that has no transactions. |
-| `month-closing` | `{ processDate }` | Month-end closing. |
+| `month-closing` | `{ processDate, force? }` | Month-end closing. Refused unless the last closed day is within 7 days of month end, or `force: true`. |
 | `llp-voucher` | `{ processDate, preview?: true }` | Loan-loss-provision voucher (preview returns the lines without saving). |
-| `half-yearly-interest` | `{}` | Calculates half-yearly savings interest. |
+| `half-yearly-interest` | `{}` | Calculates half-yearly savings interest (`GET /process/half-yearly-interest` lists the result). |
 | `half-yearly-interest-add` | `{}` | Adds the calculated interest to the accounts. |
 | `pre-year-closing`, `year-closing` | `{}` | Year-end closing. |
 
 ## 9. Reports
 
 `GET /reports` → `{ data: [ { slug, name, groups: [{ group, label, sortOrder }], params: [...], buttons: [...],
-implemented: true } ] }` (only reports the user may open). Definitions: [05-reports-catalog.md](05-reports-catalog.md).
+implemented: true } ] }` (only reports the user may open). `GET /reports/{slug}` returns one definition. Definitions: [05-reports-catalog.md](05-reports-catalog.md).
 
 Parameter definition: `{ key, label, type, source?, dependsOn?, options?, required?, default? }` with `type`
 one of `select | autocomplete | date | year | month | checkbox | radio | number | readonly`; `source` is a

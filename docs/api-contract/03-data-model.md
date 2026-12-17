@@ -62,7 +62,7 @@ Schedulers, Time Setup, FamilyGrace, `help.links`, voucher numbering, half-year 
 **investors** — `code`, `name`.
 **purposes** — `code`, `name`, `main_sector`, `main_sector_name`, `sub_sector`, `sub_sector_name`.
 **holidays** — `office_id` (null = all branches), `holiday_type`, `business_date`, `description`;
-unique (`org_id`, `office_id`, `business_date`). Weekly holidays are in `settings` (`holiday.weekly`).
+unique (`org_id`, `office_id`, `business_date`). Weekly holidays are in `settings` (`holiday.weekly`, day numbers 0 = Sunday … 6 = Saturday; seed `[5]` = Friday).
 **designations** — `code`, `name`.
 **approval_ceilings** — `role_id → roles`, `product_id` (null = any), `max_amount`.
 **product_account_map** — `product_id`, `event` (`disbursement | principal_collection | sc_collection |
@@ -153,6 +153,11 @@ correction`), `deposit`, `withdrawal`, `interest`, `penalty`, `balance_after`, `
 (`cash | bank | transfer`), `bank_account_id → acc_charts`, `cheque_no`, `source` (`sheet | member |
 special | interest_update | process | opening | correction`), `employee_id`, `is_posted`, `voucher_id`,
 `reverses_id → savings_transactions`, `remarks`.
+
+**savings_interest_calcs** — `office_id`, `savings_account_id`, `period_start`, `period_end`, `balance` (sum of
+month-end balances in the half year), `interest_rate`, `interest` (= balance × rate / 1200), `is_added`,
+`added_date`; unique (`savings_account_id`, `period_end`). Written by the Half Yearly Saving Interest
+process and turned into `interest` savings transactions by Add Half Yearly Saving Interest.
 
 ## 7. Loans
 
