@@ -18,7 +18,11 @@ interface Details {
   land: Row | null;
   asset: Row | null;
   other: Row | null;
+  /** Old panels, kept collapsed in the reference: free-form data per panel. */
+  legacy?: Partial<Record<LegacyPanel, Row>>;
 }
+
+type LegacyPanel = "family" | "home" | "land" | "asset";
 
 type Message = { kind: "success" | "danger"; text: string } | null;
 
@@ -169,7 +173,7 @@ function UpsertPanel({
   children,
 }: {
   memberId: number;
-  part: "house" | "land" | "asset" | "other";
+  part: "house" | "land" | "asset" | "other" | `legacy/${LegacyPanel}`;
   initial: Row | null;
   canWrite: boolean;
   onSaved: (msg: Message) => void;
@@ -283,6 +287,14 @@ const PANELS = [
   "Other Information New (অন্যান্য তথ্য :)",
 ];
 
+/** The four old panels: a few headline figures and a note each (the reference keeps them collapsed and unused). */
+const LEGACY: [LegacyPanel, string, FieldDef[]][] = [
+  ["family", "Family Information", [f.int("totalMembers", "Total Family Members"), f.int("earningMembers", "Earning Members"), f.int("schoolGoing", "School-going Children"), f.area("notes", "Notes")]],
+  ["home", "Home Information", [f.text("homeType", "Home Type"), f.int("rooms", "Rooms"), f.area("notes", "Notes")]],
+  ["land", "Land Information", [f.decimal("totalLandDecimal", "Total Land (decimal)"), f.decimal("cultivableDecimal", "Cultivable Land (decimal)"), f.area("notes", "Notes")]],
+  ["asset", "Asset Information", [f.money("totalAssetValue", "Total Asset Value"), f.area("notes", "Notes")]],
+];
+
 const pickerFields: FieldDef[] = [f.select("centerId", "Samity Name", "centers"), f.ac("memberId", "Member", "members/search", { dependsOn: "centerId" })];
 
 export function MemberDetailsPage() {
@@ -379,6 +391,16 @@ export function MemberDetailsPage() {
               )}
             </Panel>
           ))}
+          {LEGACY.map(([panel, title, fields], j) => {
+            const index = PANELS.length + j;
+            return (
+              <Panel key={panel} title={title} open={open === index} onToggle={() => setOpen(open === index ? null : index)}>
+                <UpsertPanel memberId={memberId} part={`legacy/${panel}`} initial={data.legacy?.[panel] ?? null} canWrite={canWrite} onSaved={changed}>
+                  {(v, set) => <FormSections sections={[{ columns: 2, fields }]} values={v} onChange={set} disabled={!canWrite} />}
+                </UpsertPanel>
+              </Panel>
+            );
+          })}
         </div>
       )}
     </PageFrame>

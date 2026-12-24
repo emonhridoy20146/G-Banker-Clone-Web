@@ -20,8 +20,8 @@ export interface OfficeRef {
 }
 
 export interface Me {
-  user: { id: number; username: string; fullName: string; email: string | null; role: { id: number; name: string } };
-  organization: { id: number; name: string; appTitle: string; logoUrl: string | null; copyright: string | null };
+  user: { id: number; username: string; fullName: string; email: string | null; role: { id: number; name: string }; isPlatformAdmin?: boolean };
+  organization: { id: number; code?: string; name: string; appTitle: string; logoUrl: string | null; copyright: string | null };
   office: OfficeRef;
   businessDay: {
     transactionDate: string | null;
@@ -52,8 +52,18 @@ const SessionContext = createContext<Session | null>(null);
 export const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME ?? "MicroFin Banker";
 const OFFICES_KEY = "mfb.offices";
 
-export async function login(username: string, password: string): Promise<LoginResult> {
-  const result = await api.post<LoginResult>("auth/login", { username, password }, { anonymous: true });
+const ORG_CODE_KEY = "mfb.orgCode";
+
+/** Organisation code used at the last successful login (several NGOs can share one installation). */
+export function savedOrgCode(): string {
+  return typeof window === "undefined" ? "" : (window.localStorage.getItem(ORG_CODE_KEY) ?? "");
+}
+
+export async function login(username: string, password: string, orgCode = ""): Promise<LoginResult> {
+  const body = orgCode ? { orgCode, username, password } : { username, password };
+  const result = await api.post<LoginResult>("auth/login", body, { anonymous: true });
+  if (orgCode) window.localStorage.setItem(ORG_CODE_KEY, orgCode);
+  else window.localStorage.removeItem(ORG_CODE_KEY);
   setTokens({ accessToken: result.accessToken, refreshToken: result.refreshToken });
   window.sessionStorage.setItem(OFFICES_KEY, JSON.stringify(result.offices ?? []));
   return result;

@@ -10,6 +10,7 @@ import type { ColumnDef } from "@/config/types";
 import { api, errorMessage } from "@/lib/api";
 import { useCanWrite } from "@/lib/auth";
 import type { Option } from "@/lib/options";
+import { formatMoney, sumMoney } from "@/lib/format";
 import type { Row } from "@/lib/util";
 
 type Notice = { kind: "success" | "danger"; text: string } | null;
@@ -22,6 +23,8 @@ const hasUnicode = (text: string) => [...text].some((ch) => (ch.codePointAt(0) ?
 const MESSAGE_ROWS = 5;
 const BULK_PAGE_SIZE = 500;
 const SUMMARY_PAGE_SIZE = 25;
+/** Bill No … Rate: the cells before Amount in the billing grid. */
+const BILL_TOTAL_SPAN = 6;
 
 export function smsCount(text: string): number {
   if (!text) return 0;
@@ -177,11 +180,32 @@ export function SmsSummaryPage() {
   );
 }
 
-/** SMS Billing: not described by the contract yet. */
+/** SMS Billing: one bill per calendar month from the sent-SMS log (rate from the `sms.rate` setting). */
 export function SmsBillingPage() {
   return (
     <PageFrame title="SMS Billing" crumbs={["SmsReport", "Billing"]}>
-      <Alert kind="info">SMS billing is not available yet. It needs a billing endpoint from the backend.</Alert>
+      <ApiTable
+        path="sms/billing"
+        pageSize={SUMMARY_PAGE_SIZE}
+        columns={[
+          c("billNo", "Bill No"),
+          c("billDate", "Bill Date", "date"),
+          c("fromDate", "From", "date"),
+          c("toDate", "To", "date"),
+          c("smsCount", "SMS Count"),
+          c("rate", "Rate", "money"),
+          c("amount", "Amount", "money"),
+          c("status", "Status"),
+        ]}
+        filters={[f.select("officeIds", "Office", "offices", { emptyLabel: "Nothing selected" }), ...dateRange()]}
+        footer={(rows) => (
+          <tr>
+            <th colSpan={BILL_TOTAL_SPAN}>Total</th>
+            <th className="num">{formatMoney(sumMoney(rows.map((r) => r.amount)))}</th>
+            <th />
+          </tr>
+        )}
+      />
     </PageFrame>
   );
 }

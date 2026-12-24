@@ -63,11 +63,25 @@ can be opened and reviewed before the real API is ready; it has no business rule
 | `npm run typecheck` | TypeScript check |
 | `npm run mock` | Mock API (see above) |
 | `npm test` | Unit tests (Vitest): form engine, page registry, money/date helpers, voucher and SMS rules |
+| `npm run e2e` | Browser tests (Playwright) against the mock API and a production build; run `npm run build` first |
 
 ### Deployment
 
-Any Node host or Vercel: set `NEXT_PUBLIC_API_URL` at **build** time (it is compiled into the browser bundle),
-run `npm run build`, then `npm start`. The API must allow this site's origin in its CORS settings.
+The web app and the API are deployed separately; the browser calls the API on its own domain.
+Set `NEXT_PUBLIC_API_URL` at **build** time (it is compiled into the browser bundle), run `npm run build`
+(it produces a self-contained server in `.next/standalone`), then `npm start`. The API must list this site's
+URL in `CORS_ORIGINS`.
+
+- VPS with Node, PM2, Nginx and HTTPS: **[docs/deploy/vps.md](docs/deploy/vps.md)** (`ecosystem.config.cjs` is the PM2 file)
+- Docker: `docker build --build-arg NEXT_PUBLIC_API_URL=https://api.example.com -t microfin-web .`
+
+### Several NGOs on one installation
+
+Each organisation has its own offices, members, accounts, users and settings. The platform administrator
+(the first organisation's admin) opens **user menu › Organizations (all NGOs)** (`/platform/organizations`)
+to create an organisation with its head office and first admin, edit or deactivate it, and reset its admin
+password. On the login page, **Sign in with an organization code** shows the code field; the code is remembered
+on that browser. When a user name exists in more than one organisation the API asks for the code.
 
 ## How the project is organised
 
@@ -156,7 +170,10 @@ against the mock API; it still needs a pass against the real API once the backen
 - [x] Checked against the real backend with demo seed data: all 156 screens load with no failed calls; day start,
       member create and approval, savings opening, loan proposal / approval / disbursement, loan and savings sheets,
       voucher entry and the day-end chain work through the UI; all 165 report pages run
-- [ ] Automated end-to-end tests (Playwright) against a seeded backend in CI
+- [x] Browser tests (Playwright, `e2e/`) against the mock API, run in GitHub Actions with lint, types, unit tests and build
+- [x] Multi-tenant: organisation code at login, platform Organizations screen
+- [x] Deployment: standalone build, Dockerfile, PM2 file, VPS guide with Nginx and HTTPS
+- [ ] Browser tests against a seeded real backend in CI
 - [ ] Catalog-only pages without a screenshot or contract: Present Loan/Savings Details, Loan Collections SMS,
       Daily Loan/Saving Collections, Saving Summary Correction List, Grid View (they show "not built yet")
 
@@ -177,7 +194,7 @@ against the mock API; it still needs a pass against the real API once the backen
 - [x] Member Groups, Member PassBook Stock, Member Categories, MemberPassbook, MemberPassbookAdmin
 - [x] Members: list, create/edit with photo and thumb upload / camera capture (100 KB limit)
 - [x] Member Approvals (editable fees), Member Details (five "New" panels), Only Members Info
-- [ ] Member Details: the four legacy panels (Family/Home/Land/Asset Information), kept collapsed in the reference
+- [x] Member Details: the four legacy panels (Family/Home/Land/Asset Information), collapsed as in the reference
 
 ### Opening Entries
 - [x] Savings Account Opening (with nominee rows, allocation must total 100 %, PostToLedger), Savings Installment Update
@@ -221,7 +238,7 @@ against the mock API; it still needs a pass against the real API once the backen
 - [x] Help pages (links come from the `help.links` application setting)
 - [x] Audit Log: five correction logs
 - [x] Send SMS, Send SMS(Bulk), SMS Report, Sent Log SMS Summary
-- [ ] SMS Billing (needs a billing endpoint)
+- [x] SMS Billing (monthly bills from the sent log; rate from the `sms.rate` setting)
 
 ## Decisions and open points
 

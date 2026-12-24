@@ -200,8 +200,8 @@ createServer(async (req, res) => {
   if (path === "auth/me") {
     return send(res, 200, {
       data: {
-        user: { id: 1, username: "0001", fullName: "Demo Manager", email: "manager@example.com", role: { id: 2, name: "Administrator" } },
-        organization: { id: 1, name: "Demo Micro Finance Society", appTitle: "MicroFin Banker", logoUrl: null, copyright: "Demo Micro Finance Society" },
+        user: { id: 1, username: "0001", fullName: "Demo Manager", email: "manager@example.com", role: { id: 2, name: "Administrator" }, isPlatformAdmin: true },
+        organization: { id: 1, code: "DEMO", name: "Demo Micro Finance Society", appTitle: "MicroFin Banker", logoUrl: null, copyright: "Copyright © Demo Micro Finance Society 2026" },
         office,
         businessDay: { transactionDate: BUSINESS_DATE, weekday: "Thursday", lastDayEnd: "2026-12-15", status: "open" },
       },

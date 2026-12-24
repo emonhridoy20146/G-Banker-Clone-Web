@@ -1,6 +1,7 @@
 import { helpPage, ManageDayInitialPage, SettingsPage } from "@/components/pages/misc/MiscPages";
 import { OrgPagesPage, RolePermissionsPage } from "@/components/pages/security/PermissionPages";
 import { ChangePasswordPage, EmployeeOfficeMapPage, SmsConfigPage } from "@/components/pages/security/SecurityForms";
+import { OrganizationsPage } from "@/components/pages/platform/OrganizationsPage";
 import { AccountMappingPage } from "@/components/pages/setup/AccountMappingPage";
 import { BulkSmsPage, SendSmsPage, SmsBillingPage, SmsReportPage, SmsSummaryPage } from "@/components/pages/sms/SmsPages";
 import type { Row } from "@/lib/util";
@@ -247,6 +248,8 @@ const otherPages: PageDef[] = [
   { kind: "custom", route: "/setup/account-mapping", title: "Account Mapping", component: AccountMappingPage },
   { kind: "custom", route: "/setup/settings", title: "Application Settings", component: SettingsPage },
   { kind: "custom", route: "/process/day-initials", title: "Manage Day Initial", component: ManageDayInitialPage },
+  /* Not in the reference: the platform owner's list of organisations (multi-tenant installs). */
+  { kind: "custom", route: "/platform/organizations", title: "Organizations", component: OrganizationsPage },
 ];
 
 /** Security, Audit Log, SMS, Help and the remaining single screens. */
