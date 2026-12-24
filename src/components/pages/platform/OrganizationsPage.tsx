@@ -80,7 +80,8 @@ export function OrganizationsPage() {
     if (Object.keys(problems).length) return;
     setBusy(true);
     try {
-      const body = toBody(fields, values, dialog.mode === "edit");
+      // Head office fields and the reset user name are optional strings: leave them out rather than send null.
+      const body = Object.fromEntries(Object.entries(toBody(fields, values, dialog.mode === "edit")).filter(([, v]) => v !== null));
       if (dialog.mode === "create") await api.post("platform/organizations", { ...body, code: String(body.code).trim().toUpperCase() });
       if (dialog.mode === "edit") await api.put(`platform/organizations/${dialog.row.id}`, body);
       if (dialog.mode === "password") await api.post(`platform/organizations/${dialog.row.id}/reset-admin-password`, body);
