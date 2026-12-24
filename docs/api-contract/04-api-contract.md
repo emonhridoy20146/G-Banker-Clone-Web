@@ -62,7 +62,7 @@ Related rows are embedded as small objects where the grids need them, e.g. a mem
 
 | Method & path | Body → Response |
 |---|---|
-| `POST /auth/login` | `{ username, password, officeId? }` → `{ data: { accessToken, refreshToken, expiresIn, user, offices[], needsOfficeSelection } }`. With several mapped offices and no `officeId`, `needsOfficeSelection` is `true` and the token only allows `POST /auth/select-office`. |
+| `POST /auth/login` | `{ orgCode?, username, password, officeId? }` → `{ data: { accessToken, refreshToken, expiresIn, user (with `isPlatformAdmin`), organization { id, code, name }, offices[], needsOfficeSelection } }`. Without `orgCode`, a user name used in several organisations signs in to the one whose password fits; if it fits more than one: 422 rule `ORG_REQUIRED`. An unknown or inactive organisation: 401. With several mapped offices and no `officeId`, `needsOfficeSelection` is `true` and the token only allows `POST /auth/select-office`. |
 | `POST /auth/select-office` | `{ officeId }` → new token pair bound to that office. |
 | `GET /auth/offices` | → `{ data: [ { id, code, name, level } ] }` — offices the user may select (works with a selection-only token). |
 | `POST /auth/refresh` | `{ refreshToken }` → new token pair (rotation; the old refresh token is revoked). |
@@ -193,6 +193,7 @@ transaction date; the client never sends the date.
 | `sms/send` | `POST { memberId? , mobileNo?, message }` | `sms.send-sms` |
 | `sms/queue` | L (filters `officeIds[]`, `q`, `dateFrom`, `dateTo`, `filterType=all|not_send|success|greetings`), `POST sms/queue/send { ids[]? }` | `sms.send-sms-bulk` |
 | `sms/summary` | `GET ?officeIds=&dateFrom=&dateTo=` → rows `{ sentOn, smsCount }` | `sms.sms-report` |
+| `sms/billing` | `GET ?officeIds=&dateFrom=&dateTo=` → one row per month `{ billNo, billDate, fromDate, toDate, smsCount, rate, amount, status: 'unbilled' }`; rate from setting `sms.rate` | `sms.sms-report` |
 
 ## 4. Dashboard
 
@@ -305,3 +306,15 @@ available yet".
 ## 10. Health
 
 `GET /health` → `{ status: "ok", version, time }` · `GET /health/ready` checks the database.
+
+## Platform administration (several organisations)
+
+Only users with `isPlatformAdmin` (the seeded admin of the first organisation); others get 403.
+
+| Endpoint | Shape |
+|---|---|
+| `GET /platform/organizations` | rows `{ id, code, name, nameBn, address, appTitle, isActive, createdAt, userCount }` |
+| `POST /platform/organizations` | `{ code, name, nameBn?, address?, appTitle?, headOfficeCode? = '100000', headOfficeName? = name, adminUsername, adminPassword (8+), adminFullName? }` → 201 row. Creates roles, page permissions, chart of accounts, account mapping, settings, head office (level 1) > Zone 01 > Area 101 > Head Office 99999, and the admin. Code already used: 409 `DUPLICATE`. |
+| `PUT /platform/organizations/{id}` | `{ name?, nameBn?, address?, appTitle?, isActive? }` → row. Inactive blocks login and refresh; your own organisation cannot be deactivated (422 `INVALID_STATE`). |
+| `POST /platform/organizations/{id}/reset-admin-password` | `{ password, username? }` (default: its first Super Admin) → 204; also unlocks the account. |
+
