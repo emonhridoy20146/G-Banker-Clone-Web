@@ -81,14 +81,7 @@ docker run -d --restart unless-stopped -p 127.0.0.1:3000:3000 --name microfin-we
 
 Nginx stays the same.
 
-## 6. Several organisations (multi-tenant)
-
-One installation serves any number of NGOs. Each has its own offices, members, accounts and users.
-The platform administrator (the admin of the first organisation) opens **user menu › Organizations (all NGOs)**
-to create one: organisation code, name, head office and its first admin user. That admin signs in with
-**Sign in with an organization code** on the login page; the code is remembered on that browser.
-
-## 7. Checklist
+## 6. Checklist
 
 - [ ] API reachable at `https://api.example.com/api/v1/openapi.json`
 - [ ] `CORS_ORIGINS` on the API is the web app's exact URL

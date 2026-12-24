@@ -75,13 +75,6 @@ URL in `CORS_ORIGINS`.
 - VPS with Node, PM2, Nginx and HTTPS: **[docs/deploy/vps.md](docs/deploy/vps.md)** (`ecosystem.config.cjs` is the PM2 file)
 - Docker: `docker build --build-arg NEXT_PUBLIC_API_URL=https://api.example.com -t microfin-web .`
 
-### Several NGOs on one installation
-
-Each organisation has its own offices, members, accounts, users and settings. The platform administrator
-(the first organisation's admin) opens **user menu › Organizations (all NGOs)** (`/platform/organizations`)
-to create an organisation with its head office and first admin, edit or deactivate it, and reset its admin
-password. On the login page, **Sign in with an organization code** shows the code field; the code is remembered
-on that browser. When a user name exists in more than one organisation the API asks for the code.
 
 ## How the project is organised
 
@@ -171,7 +164,6 @@ against the mock API; it still needs a pass against the real API once the backen
       member create and approval, savings opening, loan proposal / approval / disbursement, loan and savings sheets,
       voucher entry and the day-end chain work through the UI; all 165 report pages run
 - [x] Browser tests (Playwright, `e2e/`) against the mock API, run in GitHub Actions with lint, types, unit tests and build
-- [x] Multi-tenant: organisation code at login, platform Organizations screen
 - [x] Deployment: standalone build, Dockerfile, PM2 file, VPS guide with Nginx and HTTPS
 - [ ] Browser tests against a seeded real backend in CI
 - [ ] Catalog-only pages without a screenshot or contract: Present Loan/Savings Details, Loan Collections SMS,

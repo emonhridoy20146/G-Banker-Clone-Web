@@ -301,5 +301,3 @@ table.grid th.check-col { width: 60px; }
 .map-layout { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 18px; align-items: start; }
 .map-buttons { display: flex; flex-direction: column; gap: 10px; padding-top: 120px; }
 .map-scroll { max-height: 520px; overflow-y: auto; }
-.dropdown > a { display: block; padding: 10px 20px; border-top: 1px solid #e5e5e5; font-size: 14px; }
-.dropdown > a:hover { background: var(--bg-soft); text-decoration: none; }

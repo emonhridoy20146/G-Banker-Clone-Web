@@ -62,11 +62,6 @@ export function TopBar() {
               Transaction Date:{day ? formatDateLong(day) : "Not started"} | Day:{businessDay.weekday ?? weekdayOf(day)} | Last Day End:
               {formatDateLong(businessDay.lastDayEnd)} | Office: {office.code} - {office.name}
             </div>
-            {user.isPlatformAdmin && (
-              <Link href="/platform/organizations" role="menuitem" onClick={() => setOpen(false)}>
-                Organizations (all NGOs)
-              </Link>
-            )}
             <button type="button" role="menuitem" onClick={logout}>
               Logout
             </button>

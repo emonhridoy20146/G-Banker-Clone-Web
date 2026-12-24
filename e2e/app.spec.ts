@@ -25,13 +25,6 @@ test("signs in and shows the dashboard", async ({ page }) => {
   await expect(page.locator(".footer")).toContainText("Demo Micro Finance Society");
 });
 
-test("asks for an organization code only when asked to", async ({ page }) => {
-  await page.goto("/login");
-  await expect(page.locator("#orgCode")).toHaveCount(0);
-  await page.click("text=Sign in with an organization code");
-  await expect(page.locator("#orgCode")).toBeVisible();
-});
-
 test("every sidebar screen opens without errors", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(`${page.url()}: ${e.message}`));
@@ -59,12 +52,4 @@ test("runs a report and shows its printable view", async ({ page }) => {
   await page.goto("/reports/open/product-list");
   await page.click('main button:has-text("View")');
   await expect(page.locator(".report-table, table").first()).toBeVisible();
-});
-
-test("platform admin sees the organizations screen", async ({ page }) => {
-  await signIn(page);
-  await page.goto("/platform/organizations");
-  await expect(page.locator("h1, .page-head").first()).toContainText("Organizations");
-  await page.click('button:has-text("New Organization")');
-  await expect(page.locator("text=Head office and first admin")).toBeVisible();
 });
