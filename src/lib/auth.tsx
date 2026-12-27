@@ -49,7 +49,7 @@ interface Session {
 
 const SessionContext = createContext<Session | null>(null);
 
-export const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME ?? "MicroFin Banker";
+export const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME ?? "Ashar Alo Sarvik Gram Unnoyon Somobay Somiti Limited";
 const OFFICES_KEY = "mfb.offices";
 
 export async function login(username: string, password: string): Promise<LoginResult> {

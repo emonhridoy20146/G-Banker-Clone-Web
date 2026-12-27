@@ -35,10 +35,10 @@ img { max-width: 100%; }
   min-height: 58px; padding: 8px 16px;
   background: #f8f8f8; border-bottom: 1px solid #e7e7e7;
 }
-.brand { display: flex; align-items: center; gap: 8px; color: var(--blue); font-size: 22px; font-weight: 700; white-space: nowrap; }
+.brand { display: flex; align-items: center; gap: 8px; color: var(--blue); font-size: 20px; font-weight: 700; line-height: 1.2; max-width: 460px; }
 .brand:hover { text-decoration: none; }
 .brand small { display: block; font-size: 9px; font-weight: 600; color: #444; letter-spacing: 0; }
-.brand-mark {
+.brand-mark { flex: none;
   width: 34px; height: 34px; border-radius: 8px; background: var(--blue); color: #fff;
   display: grid; place-items: center; font-size: 18px; font-weight: 700;
 }
@@ -301,3 +301,7 @@ table.grid th.check-col { width: 60px; }
 .map-layout { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 18px; align-items: start; }
 .map-buttons { display: flex; flex-direction: column; gap: 10px; padding-top: 120px; }
 .map-scroll { max-height: 520px; overflow-y: auto; }
+.password-field { position: relative; }
+.password-field .form-control { padding-right: 40px; }
+.password-toggle { position: absolute; top: 0; right: 0; height: 100%; width: 38px; display: flex; align-items: center; justify-content: center; border: 0; background: none; color: #666; cursor: pointer; }
+.password-toggle:hover, .password-toggle:focus-visible { color: var(--blue); }

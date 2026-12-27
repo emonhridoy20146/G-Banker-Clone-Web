@@ -28,7 +28,7 @@ git clone https://github.com/<you>/G-Banker-Clone-Web.git /opt/microfin-web
 cd /opt/microfin-web
 cat > .env.production <<'ENV'
 NEXT_PUBLIC_API_URL=https://api.example.com
-NEXT_PUBLIC_APP_NAME=MicroFin Banker
+NEXT_PUBLIC_APP_NAME=Ashar Alo Sarvik Gram Unnoyon Somobay Somiti Limited
 ENV
 npm ci
 npm run build                    # also copies the static files into .next/standalone

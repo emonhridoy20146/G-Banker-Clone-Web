@@ -24,7 +24,7 @@ npm run dev                     # http://localhost:3000
 | Variable | Default | Meaning |
 |---|---|---|
 | `NEXT_PUBLIC_API_URL` | `http://localhost:4000` | Base URL of the API, without `/api/v1` |
-| `NEXT_PUBLIC_APP_NAME` | `MicroFin Banker` | Name shown on the login page and in the browser tab |
+| `NEXT_PUBLIC_APP_NAME` | `Ashar Alo Sarvik Gram Unnoyon Somobay Somiti Limited` | Name shown on the login page and in the browser tab |
 
 ### With the real backend
 
