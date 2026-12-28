@@ -11,6 +11,7 @@ export default function LoginPage() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [forgot, setForgot] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -29,31 +30,37 @@ export default function LoginPage() {
 
   return (
     <main className="login-page">
-      <form className="login-box" onSubmit={submit}>
+      <div className="login-wrap">
         <Brand title={APP_NAME} />
-        {error && (
-          <div className="alert alert-danger" role="alert">
-            {error}
+        <form className="login-box" onSubmit={submit}>
+          <div className={error ? "alert alert-danger" : "alert alert-info"} role={error ? "alert" : undefined}>
+            {error ?? "Please login with your Username and Password."}
           </div>
-        )}
-        <div className="form-group">
-          <label htmlFor="username">User Name</label>
-          <input
-            id="username"
-            className="form-control"
-            autoComplete="username"
-            autoFocus
-            required
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-          />
-        </div>
-        <div className="form-group">
-          <label htmlFor="password">Password</label>
-          <div className="password-field">
+          <div className="input-icon">
+            <span className="input-icon-addon" aria-hidden="true">
+              <UserIcon />
+            </span>
+            <input
+              id="username"
+              className="form-control"
+              aria-label="User Name"
+              placeholder="User Name"
+              autoComplete="username"
+              autoFocus
+              required
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+            />
+          </div>
+          <div className="input-icon password-field">
+            <span className="input-icon-addon" aria-hidden="true">
+              <LockIcon />
+            </span>
             <input
               id="password"
               className="form-control"
+              aria-label="Password"
+              placeholder="Password"
               type={showPassword ? "text" : "password"}
               autoComplete="current-password"
               required
@@ -71,12 +78,43 @@ export default function LoginPage() {
               <EyeIcon off={showPassword} />
             </button>
           </div>
-        </div>
-        <button type="submit" className="btn btn-primary" disabled={busy}>
-          {busy ? "Signing in…" : "Login"}
-        </button>
-      </form>
+          <button type="submit" className="btn btn-primary login-submit" disabled={busy}>
+            {busy ? "Signing in…" : "Login"}
+          </button>
+          <button type="button" className="btn btn-link login-forgot" onClick={() => setForgot((v) => !v)}>
+            Forgot Password
+          </button>
+          {forgot && (
+            <p className="text-muted login-forgot-note">
+              Please ask your administrator to reset your password from Security › User List.
+            </p>
+          )}
+        </form>
+        <p className="login-copyright">
+          Copyright © {APP_NAME} {new Date().getFullYear()}
+        </p>
+      </div>
     </main>
+  );
+}
+
+const ICON_PROPS = { width: 16, height: 16, viewBox: "0 0 24 24", fill: "currentColor", "aria-hidden": true } as const;
+
+function UserIcon() {
+  return (
+    <svg {...ICON_PROPS}>
+      <circle cx="12" cy="7" r="5" />
+      <path d="M2 23c0-5.5 4.5-9 10-9s10 3.5 10 9z" />
+    </svg>
+  );
+}
+
+function LockIcon() {
+  return (
+    <svg {...ICON_PROPS}>
+      <path d="M7 10V7a5 5 0 0 1 10 0v3h-2V7a3 3 0 0 0-6 0v3z" />
+      <rect x="4" y="10" width="16" height="13" rx="2" />
+    </svg>
   );
 }
 
