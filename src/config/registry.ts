@@ -24,6 +24,8 @@ export interface CatalogEntry {
   depth: number;
   route: string | null;
   reportSlug?: string;
+  /** `false` for pages reached from buttons or the user menu rather than the sidebar. */
+  inSidebar?: boolean;
 }
 
 export const catalog = pagesCatalog as CatalogEntry[];

@@ -163,6 +163,8 @@ against the mock API; it still needs a pass against the real API once the backen
 - [x] Checked against the real backend with demo seed data: all 156 screens load with no failed calls; day start,
       member create and approval, savings opening, loan proposal / approval / disbursement, loan and savings sheets,
       voucher entry and the day-end chain work through the UI; all 165 report pages run
+- [x] Login and "Select office to work on" dialog laid out like the reference; show/hide password
+- [x] Roles: the user form lists the API's 14 roles; pages a role is not granted show a no-access notice, read-only pages hide Add / Edit / Delete / Save
 - [x] Browser tests (Playwright, `e2e/`) against the mock API, run in GitHub Actions with lint, types, unit tests and build
 - [x] Deployment: standalone build, Dockerfile, PM2 file, VPS guide with Nginx and HTTPS
 - [ ] Browser tests against a seeded real backend in CI
