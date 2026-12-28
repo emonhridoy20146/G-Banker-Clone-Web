@@ -224,10 +224,26 @@ table.grid tfoot td { font-weight: 700; background: #f0f0f0; }
 
 /* ---------- login ---------- */
 .login-page { min-height: 100vh; display: grid; place-items: center; background: #eef2f6; padding: 16px; }
-.login-box { width: 100%; max-width: 380px; background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 28px; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
-.login-box .brand { justify-content: center; margin-bottom: 20px; }
-.login-box .form-group { margin-bottom: 14px; }
-.login-box .btn { width: 100%; }
+.login-page { place-items: start center; padding-top: 12vh; background: #fff; }
+.login-wrap { width: 100%; max-width: 480px; display: flex; flex-direction: column; align-items: center; }
+.login-wrap > .brand { justify-content: center; margin-bottom: 22px; text-align: left; }
+.login-box { width: 100%; background: #fff; border: 1px solid var(--border); border-radius: 4px; padding: 22px; box-shadow: 0 0 18px rgba(0,0,0,.12); display: flex; flex-direction: column; align-items: center; }
+.login-box > * { width: 100%; }
+.login-box .alert { text-align: center; margin-bottom: 20px; }
+.alert-info { background: #d9edf7; border: 1px solid #bce8f1; color: #31708f; }
+.input-icon { position: relative; display: flex; margin-bottom: 18px; }
+.input-icon-addon { display: flex; align-items: center; justify-content: center; width: 42px; flex: none; border: 1px solid var(--border); border-right: 0; border-radius: 4px 0 0 4px; background: #eee; color: #555; }
+.input-icon .form-control { border-radius: 0 4px 4px 0; height: 40px; }
+.login-box .login-submit { width: 50%; height: 44px; margin-top: 12px; font-size: 16px; }
+.login-box .login-forgot { width: auto; margin-top: 10px; }
+.login-forgot-note { text-align: center; font-size: 13px; margin: 4px 0 0; }
+.login-copyright { margin-top: 18px; color: #444; font-size: 14px; text-align: center; }
+.office-picker { background: rgba(0,0,0,.45); }
+.office-picker .modal { margin-top: 6vh; max-width: 720px; }
+.office-picker .modal-header h4 { font-size: 22px; font-weight: 400; }
+.office-picker-row { display: flex; align-items: center; gap: 24px; padding: 8px 18px; }
+.office-picker-row label { font-weight: 700; min-width: 90px; }
+.office-picker-row select { max-width: 320px; }
 .office-list { list-style: none; margin: 0; padding: 0; }
 .office-list li + li { margin-top: 6px; }
 .office-list button { width: 100%; text-align: left; }

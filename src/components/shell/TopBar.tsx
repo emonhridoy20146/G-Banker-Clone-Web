@@ -6,6 +6,10 @@ import { UserIcon } from "@/components/ui/Icons";
 import { APP_NAME, useSession } from "@/lib/auth";
 import { formatDate, formatDateLong, weekdayOf } from "@/lib/format";
 
+/** The organisation's title from the API; the old placeholder product name counts as not set. */
+const PLACEHOLDER_TITLE = "MicroFin Banker";
+const siteTitle = (appTitle?: string | null) => (appTitle && appTitle !== PLACEHOLDER_TITLE ? appTitle : APP_NAME);
+
 export function Brand({ title, logoUrl }: { title: string; logoUrl?: string | null }) {
   return (
     <span className="brand">
@@ -44,7 +48,7 @@ export function TopBar() {
   return (
     <header className="topbar">
       <Link href="/" className="brand" aria-label="Home">
-        <Brand title={organization.appTitle || APP_NAME} logoUrl={organization.logoUrl} />
+        <Brand title={siteTitle(organization.appTitle)} logoUrl={organization.logoUrl} />
       </Link>
       <div className="topbar-office">
         {organization.name}: Office: {office.code} - {office.name}
